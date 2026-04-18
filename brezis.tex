@@ -1,0 +1,1939 @@
+\documentclass[12pt]{amsart}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{hyperref}
+
+%% Theorem-like environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{openproblem}{Open Problem}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\title{Some of My Favorite Open Problems}
+
+\author{Ha\"{i}m Brezis}
+
+\dedicatory{To the memory of Antonio Ambrosetti, a dearly missed friend,
+and master of Nonlinear Analysis}
+
+\keywords{critical exponent, radial symmetry, harmonic maps, degree theory,
+extremal solutions, Bourgain-Brezis estimates, relative isoperimetric inequality}
+
+\begin{document}
+
+\begin{abstract}
+This is a selection of the main open problems I raised throughout my career
+and that have resisted so far. This is not an exhaustive list, but striking
+questions fairly easy to state; some were raised 40 years ago, others quite
+recently.
+\end{abstract}
+
+\maketitle
+
+%%---------------------------------------------------------------------------
+\section{An elliptic equation involving the critical exponent in 3D}
+%%---------------------------------------------------------------------------
+
+Let $\Omega$ be the unit ball in $\mathbb{R}^{3}$. Consider the equation
+\begin{equation}\label{eq:1.1}
+\begin{cases}
+-\Delta u = u^{5} + \lambda u & \text{in } \Omega, \\
+u = 0 & \text{on } \partial\Omega,
+\end{cases}
+\end{equation}
+where the unknown $u : \Omega \to \mathbb{R}$ is a smooth function and
+$\lambda \in \mathbb{R}$ is a parameter.
+
+A natural question is whether \eqref{eq:1.1} admits a non-trivial solution,
+$u \not\equiv 0$. Note that the exponent $5$ corresponds to the critical
+Sobolev exponent $(N+2)/(N-2)$ when $N = 3$, which produces notorious
+difficulties. The answer, which depends on $\lambda$, is known for a large
+class of $\lambda$'s; however, for one interval of $\lambda$'s the answer
+has remained undecided over the past forty years. Let $\lambda_1 = \pi^{2}$
+be the first eigenvalue of $-\Delta$ on $\Omega$ with zero Dirichlet
+conditions.
+
+\begin{openproblem}[implicit in \protect\cite{BrNi1}]\label{op:1.1}
+Assume that
+\begin{equation}\label{eq:1.2}
+0 < \lambda \leq \lambda_1/4.
+\end{equation}
+Does there exist a solution $u \not\equiv 0$ of \eqref{eq:1.1}?
+\end{openproblem}
+
+Several comments are in order:
+
+\begin{enumerate}
+\item[(a)] The answer is not known even if \eqref{eq:1.2} is replaced by a
+sub-interval, e.g.\ $0 < \lambda < \delta$ with $\delta$ small.
+
+\item[(b)] When $\lambda \leq 0$ the only solution of \eqref{eq:1.1} is
+$u \equiv 0$; this is a celebrated result of Pohozaev (1965).
+
+\item[(c)] When
+\begin{equation}\label{eq:1.3}
+\lambda_1/4 < \lambda < \lambda_1
+\end{equation}
+there exists a radial solution $u > 0$ in $\Omega$ of \eqref{eq:1.1}. This
+is a central result from Brezis--Nirenberg \cite[Theorem 1.2]{BrNi1} (see
+also \cite{Br1} and \cite{Dr}).
+
+\item[(d)] When
+\begin{equation}\label{eq:1.4}
+0 < \lambda \leq \lambda_1/4,
+\end{equation}
+any radial solution $u$ of \eqref{eq:1.1} must be $u \equiv 0$ (see
+\cite[proof of Lemma 1.4]{BrNi1}). In particular (via Gidas--Ni--Nirenberg)
+there exists no solution $u > 0$ in $\Omega$ of \eqref{eq:1.1}. Therefore
+if \eqref{eq:1.4} holds and a solution $u \not\equiv 0$ of \eqref{eq:1.1}
+exists, it must be non-radial and sign-changing.
+
+\item[(e)] When
+\begin{equation}\label{eq:1.5}
+\lambda \geq \lambda_1
+\end{equation}
+there exist sign-changing solutions of \eqref{eq:1.1} -- but no solution
+$u > 0$ of \eqref{eq:1.1}, (see \cite{Co}). In the bifurcation diagram,
+branches of solutions emanate from the eigenvalues associated with
+non-radial sign-changing eigenfunctions. It would be interesting to decide
+whether such branches ``reach'' the interval $(0, \lambda_1/4)$; they might
+instead admit e.g.\ vertical asymptotes at values of $\lambda \geq
+\lambda_1/4$.
+\end{enumerate}
+
+%%---------------------------------------------------------------------------
+\section{Questions of uniqueness and radial symmetry arising from the
+Ginzburg--Landau system}
+%%---------------------------------------------------------------------------
+
+Let $\Omega$ be the unit disc in $\mathbb{R}^{2}$. Consider the system
+\begin{equation}\label{eq:2.1}
+\begin{cases}
+-\Delta u = \dfrac{1}{\varepsilon^{2}}\, u\bigl(1 - |u|^{2}\bigr)
+  & \text{in } \Omega, \\[6pt]
+u(x) = x & \text{on } \partial\Omega,
+\end{cases}
+\end{equation}
+where $\varepsilon > 0$ is a given parameter and the unknown $u$ maps
+$\Omega$ into $\mathbb{R}^{2}$.
+
+It is easy to check that \eqref{eq:2.1} admits a solution $u$ of the form
+\begin{equation}\label{eq:2.2}
+u(x) = \frac{x}{|x|}\, f_{\varepsilon}(|x|)
+\end{equation}
+where $f_{\varepsilon} : [0,1] \to \mathbb{R}$ satisfies the ODE
+\begin{equation}\label{eq:2.3}
+\begin{cases}
+\displaystyle -f'' - \frac{1}{r}f' + \frac{1}{r^{2}}f
+  = \frac{1}{\varepsilon^{2}} f(1 - f^{2})
+  & \text{in } (0,1), \\[6pt]
+f(0) = 0 \quad \text{and} \quad f(1) = 1.
+\end{cases}
+\end{equation}
+In fact \eqref{eq:2.3} admits a unique solution (see
+\cite[Appendix II]{BBH}). We will denote by $U_{\varepsilon}(x)$ the
+solution of \eqref{eq:2.1} given by \eqref{eq:2.2}--\eqref{eq:2.3}, and we
+call it the \emph{radially symmetric} (or just the \emph{radial}) solution
+of \eqref{eq:2.1}. A long-standing open problem is whether $U_{\varepsilon}(x)$
+is also the unique solution of \eqref{eq:2.1}:
+
+\begin{openproblem}[\protect\cite{BBH}]\label{op:2.1}
+Is the radial solution $U_{\varepsilon}$ the only solution of \eqref{eq:2.1}?
+\end{openproblem}
+
+A positive answer would, in particular, imply that solutions of some specific
+nonlinear systems of PDEs inherit the radial symmetry of the data -- a
+property reminiscent of the celebrated Gidas--Ni--Nirenberg result relative
+to positive solutions of some scalar PDEs.
+
+Note that \eqref{eq:2.1} has a variational structure: the solutions of
+\eqref{eq:2.1} are the critical points of the Ginzburg--Landau energy
+\[
+E_{\varepsilon}(u) := \frac{1}{2}\int_{\Omega}|\nabla u|^{2}
+  + \frac{1}{4\varepsilon^{2}}\int_{\Omega}(|u|^{2} - 1)^{2},
+\]
+subject to the boundary condition $u \in H^{1}_{g}(\Omega;\mathbb{R}^{2})$,
+where $g(x) = x$ on $\partial\Omega$.
+
+The answer to Open Problem \ref{op:2.1} is known to be positive in two
+``opposite'' cases:
+\begin{enumerate}
+\item[(a)] When $\varepsilon$ is sufficiently large; more precisely
+$\varepsilon \geq 1/\sqrt{\lambda_1}$ where $\lambda_1$ is the first
+eigenvalue of $-\Delta$ under zero Dirichlet condition. Indeed it is easy to
+check that $E_{\varepsilon}$ is strictly convex when
+$\varepsilon \geq 1/\sqrt{\lambda_1}$ and its unique minimizer is also its
+unique critical point.
+
+\item[(b)] When $\varepsilon$ is sufficiently small: $\varepsilon < \varepsilon_0$
+for some appropriate $\varepsilon_0$. This result is due to
+Pacard--Rivi\`{e}re \cite{PR}. Their proof is highly non-trivial and fills a
+significant part of the monograph \cite{PR}; it would be interesting to find
+a simpler proof.
+\end{enumerate}
+
+The intermediate range $\varepsilon_0 \leq \varepsilon < 1/\sqrt{\lambda_1}$
+is totally open. An easier question still unresolved is:
+
+\begin{openproblem}\label{op:2.2}
+Is $U_{\varepsilon}$ a minimizer of $E_{\varepsilon}$ on
+$H^{1}_{g}(\Omega;\mathbb{R}^{2})$ for any $\varepsilon > 0$?
+\end{openproblem}
+
+Note that a positive answer to Open Problem \ref{op:2.1} implies a positive
+answer to Open Problem \ref{op:2.2}, since any minimizer of $E_{\varepsilon}$
+on $H^{1}_{g}(\Omega;\mathbb{R}^{2})$ is a solution of \eqref{eq:2.1}, and
+by uniqueness it would coincide with $U_{\varepsilon}$.
+
+The next result provides substantial evidence that the answer to Open Problem
+\ref{op:2.2} is positive.
+
+\begin{theorem}[Mironescu \protect\cite{Mi1}, see also Lieb--Loss \protect\cite{LL}]
+\label{thm:2.1}
+For every $\varepsilon > 0$, $U_{\varepsilon}$ is a local minimizer of
+$E_{\varepsilon}$; moreover $D^{2}E_{\varepsilon}(U_{\varepsilon})$ is
+positive definite.
+\end{theorem}
+
+Following Brezis \cite[Open Problem 6]{Br3} one may ask similar questions
+when $\Omega$ is the unit ball in $\mathbb{R}^{N}$, $N \geq 3$ and
+$u : \Omega \to \mathbb{R}^{2}$; the counterpart of \eqref{eq:2.3} is
+\begin{equation}\label{eq:2.4}
+\begin{cases}
+\displaystyle -f'' - \frac{N-1}{r}f' + \frac{N-1}{r^{2}}f
+  = \frac{1}{\varepsilon^{2}} f(1-f^{2})
+  & \text{in } (0,1), \\[6pt]
+f(0) = 0 \quad \text{and} \quad f(1) = 1.
+\end{cases}
+\end{equation}
+Ignat--Nguyen \cite{IN} established the analogue of Theorem \ref{thm:2.1} in
+any dimension $N \geq 3$, while Ignat--Nguyen--Slastikov--Zarnescu \cite{INSZ}
+proved that in dimension $N \geq 7$, $U_{\varepsilon}$ is a global minimizer
+of $E_{\varepsilon}$ on $H^{1}_{g}(\Omega;\mathbb{R}^{N})$ for any
+$\varepsilon > 0$; in fact $U_{\varepsilon}$ is the unique global minimizer
+of $E_{\varepsilon}$.
+
+One can also raise identical questions for the $p$-GL energy
+\[
+E_{\varepsilon,p}(u) := \frac{1}{p}\int_{\Omega}|\nabla u|^{p}
+  + \frac{1}{4\varepsilon^{2}}\int_{\Omega}(|u|^{2}-1)^{2},
+\]
+where $p > 1$, $\Omega$ is the unit disc in $\mathbb{R}^{2}$ and
+$u \in W^{1,p}_{g}(\Omega;\mathbb{R}^{2})$, with $g(x) = x$ on
+$\partial\Omega$.
+
+A somewhat related direction concerns the ``asymptotic radial symmetry'' as
+$\varepsilon \to 0$; more specifically:
+
+\begin{openproblem}[\protect\cite{BM}]\label{op:2.3}
+Assume $p > 2$ and let $u_{\varepsilon}$ be any minimizer (resp.\ critical
+point) of $E_{\varepsilon,p}$ on $W^{1,p}_{g}(\Omega,\mathbb{R}^{2})$.
+Does $u_{\varepsilon}(x) \to x/|x|$ in $\Omega \setminus \{0\}$ as
+$\varepsilon \to 0$?
+\end{openproblem}
+
+Note that the answer to the same problem when $p = 2$ is positive (see
+\cite{BBH} for minimizers and \cite{PR} for critical points). When $p < 2$
+the answer is positive for minimizers (this is an immediate consequence of
+Theorem 13.6 in \cite{BM}) and is open for general critical points.
+
+Entire solutions of the Ginzburg--Landau equation are also of interest.
+Consider the system
+\begin{equation}\label{eq:2.5}
+-\Delta u = u(1 - |u|^{2}) \quad \text{on } \mathbb{R}^{2},
+\end{equation}
+and the condition at infinity
+\begin{equation}\label{eq:2.6}
+\lim_{|x|\to\infty}|u(x)| = 1,
+\end{equation}
+where $u$ is a smooth function from $\mathbb{R}^{2}$ into
+$\mathbb{R}^{2} \cong \mathbb{C}$. Here the parameter $\varepsilon$ is
+irrelevant since it can be scaled out.
+
+Property \eqref{eq:2.6} allows to define the degree of $u$ at infinity
+\begin{equation}\label{eq:2.7}
+\deg(u,\infty) := \deg\!\left(\frac{u(Rx)}{|u(Rx)|};\, x \in S^{1}\right)
+\end{equation}
+for $R$ sufficiently large.
+
+Given any $q \in \mathbb{Z}$, $q \neq 0$, there exists a distinguished
+solution $u$ of \eqref{eq:2.5}--\eqref{eq:2.6} given in polar coordinates by
+\begin{equation}\label{eq:2.8}
+u(r,\theta) = e^{iq\theta} g_{q}(r),
+\end{equation}
+where $g_{q} : [0,\infty) \to [0,1)$ satisfies the ODE
+\begin{equation}\label{eq:2.9}
+\begin{cases}
+\displaystyle -g'' - \frac{1}{r}g' + \frac{q^{2}}{r^{2}}g = g(1-g^{2})
+  & \text{on } (0,\infty), \\[6pt]
+g(0) = 0 \quad \text{and} \quad \lim_{r\to\infty}g(r) = 1.
+\end{cases}
+\end{equation}
+In fact, \eqref{eq:2.9} admits a unique solution denoted $g_{q}$ (see
+\cite[Appendix III]{BBH}). When $q \in \mathbb{Z}$, $q \neq 0$ we set
+$V_{q}(r,\theta) := e^{iq\theta}g_{q}(r)$. We also set $V_{0} \equiv 1$.
+Note that
+\[
+\deg(V_{q},\infty) = q \quad \forall\, q \in \mathbb{Z}.
+\]
+A long-standing open problem is whether the functions $V_{q}$,
+$q \in \mathbb{Z}$, are the only solutions of
+\eqref{eq:2.5}--\eqref{eq:2.6}. More precisely:
+
+\begin{openproblem}[\protect\cite{BBH}, \cite{BMR}, \cite{Br3}]
+\label{op:2.4}
+Let $u$ be any solution of \eqref{eq:2.5}--\eqref{eq:2.6}. Does $u$
+coincide with $V_{q}$ modulo rotation and translation, where
+$q = \deg(u,\infty)$? I.e., is $u(x) = \alpha V_{q}(x - x_{0})$ for some
+$\alpha \in \mathbb{C}$, $|\alpha| = 1$, and $x_{0} \in \mathbb{R}^{2}$?
+\end{openproblem}
+
+Two partial results are known so far:
+
+\begin{theorem}[\protect\cite{BMR}]\label{thm:2.2}
+Assume that $u$ is a solution of \eqref{eq:2.5}--\eqref{eq:2.6} such that
+\begin{equation}\label{eq:2.10}
+\deg(u,\infty) = 0,
+\end{equation}
+and which satisfies in addition
+\begin{equation}\label{eq:2.11}
+\int_{\mathbb{R}^{2}}(|u|^{2}-1)^{2} < \infty.
+\end{equation}
+Then $u = V_{0}$ modulo rotation and translation, i.e., $u$ is a constant
+of modulus $1$.
+\end{theorem}
+
+\begin{theorem}[\protect\cite{Mi2}]\label{thm:2.3}
+Assume that $u$ is a solution of \eqref{eq:2.5}--\eqref{eq:2.6} such that
+\begin{equation}\label{eq:2.12}
+\deg(u,\infty) = \pm 1,
+\end{equation}
+and which satisfies in addition \eqref{eq:2.11}.
+Then $u = V_{\pm 1}$ modulo rotation and translation.
+\end{theorem}
+
+Addressing Open Problem \ref{op:2.4} when $|\deg(u,\infty)| \geq 2$,
+Ovchinnikov and Sigal \cite{OS} have devised a strategy to construct
+non-radial solutions of \eqref{eq:2.5}--\eqref{eq:2.6}, thereby providing a
+negative answer to Open Problem \ref{op:2.4}. However their proposed
+construction has been criticized (see Esposito \cite{Es} and Kurzke
+\cite{Ku}), and the problem remains open.
+
+In another direction we point out that it is not known whether the conclusions
+of Theorem \ref{thm:2.2} and Theorem \ref{thm:2.3} remain true if one
+removes assumption \eqref{eq:2.11}. More generally:
+
+\begin{openproblem}[\protect\cite{BMR}, \cite{Br3}]
+\label{op:2.5}
+Assume that $u$ satisfies \eqref{eq:2.5} and \eqref{eq:2.6}. Does
+\eqref{eq:2.11} hold?
+\end{openproblem}
+
+Finally, we mention that property \eqref{eq:2.11} appears quite naturally in
+connection with solutions of \eqref{eq:2.5}. In particular the functions
+$V_{q}$, $q \in \mathbb{Z}$, satisfy \eqref{eq:2.11}; more precisely (see
+e.g.\ \cite{Sh1}), for any $q \in \mathbb{Z}$,
+\[
+|V_{q}(x)| = 1 - \frac{q^{2}}{2|x|^{2}} + o\!\left(\frac{1}{|x|^{2}}\right)
+  \quad\text{as } |x| \to \infty.
+\]
+Also, one can show (see \cite{BMR} and \cite{Sh1}) that any solution of
+\eqref{eq:2.5} satisfying \eqref{eq:2.11} enjoys the following properties:
+\begin{enumerate}
+\item[(a)]
+$\displaystyle\lim_{|x|\to\infty}|u(x)| = 1$,
+so that $q = \deg(u,\infty)$ is well-defined,
+
+\item[(b)]
+$\displaystyle|u(x)| = 1 - \frac{q^{2}}{2|x|^{2}}
+  + o\!\left(\frac{1}{|x|^{2}}\right)$ as $|x| \to \infty$,
+
+\item[(c)]
+$\displaystyle\int_{\mathbb{R}^{2}}(|u|^{2}-1)^{2} = 2\pi q^{2}$,
+
+\item[(d)]
+$\displaystyle\lim_{|x|\to\infty}|u(x) - \alpha V_{q}(x)| = 0$ for some
+$\alpha \in \mathbb{C}$, $|\alpha| = 1$.
+\end{enumerate}
+
+%%---------------------------------------------------------------------------
+\section{Harmonic maps from the disc to \texorpdfstring{$S^{2}$}{S\^{}2}}
+%%---------------------------------------------------------------------------
+
+Let $\Omega$ be the unit disc in $\mathbb{R}^{2}$. A harmonic map to $S^{2}$
+is a smooth map $u : \Omega \to \mathbb{R}^{3}$ satisfying
+\begin{align}
+-\Delta u_{i} &= u_{i}|\nabla u|^{2}, \quad i = 1,2,3, \quad\text{in }\Omega,
+  \label{eq:3.1}\\
+|u(x)| &= 1 \quad\text{in }\Omega. \label{eq:3.2}
+\end{align}
+Given a smooth map $g : \partial\Omega \to S^{2}$ we add the boundary
+condition
+\begin{equation}\label{eq:3.3}
+u = g \quad\text{on } \partial\Omega.
+\end{equation}
+One could also define a concept of weak harmonic map, i.e., a map
+$u \in H^{1}_{g}(\Omega;S^{2})$ satisfying \eqref{eq:3.1} in the sense of
+distributions. A celebrated result of F.\ H\'{e}lein (1990) asserts that
+weak harmonic maps are smooth.
+
+The solutions of \eqref{eq:3.1}--\eqref{eq:3.3} correspond to critical
+points of the energy
+\begin{equation}\label{eq:3.4}
+E(u) = \int_{\Omega}|\nabla u|^{2}
+\end{equation}
+on $\mathcal{E} = H^{1}_{g}(\Omega;S^{2})$.
+
+It is easy to produce a solution of \eqref{eq:3.1}--\eqref{eq:3.3} by
+minimizing $E$ on $\mathcal{E}$. Denote by $\underline{u}$ such a minimizer
+(it need not be unique). A natural question is whether there are other
+solutions. In fact one might expect that \eqref{eq:3.1}--\eqref{eq:3.3}
+admits infinitely many solutions. The reason is that $E$ has infinitely many
+connected components classified by a topological degree. More precisely,
+given $u \in \mathcal{E}$, let $v : S^{2} \to S^{2}$ be defined by
+\[
+v(x,y,z) :=
+\begin{cases}
+u(x,y) & \text{if } (x,y,z) \in S^{2} \text{ and } z \geq 0, \\
+u(x,y) & \text{if } (x,y,z) \in S^{2} \text{ and } z \leq 0.
+\end{cases}
+\]
+Note that $v \in H^{1}(S^{2};S^{2})$ since $u = u$ on $\partial\Omega$.
+Hence $\deg v$ is well-defined (see \cite{BrNi2}) and in fact
+\[
+\deg v = \frac{1}{4\pi}\int_{\Omega} u \cdot u_{x}\wedge u_{y}
+  - \frac{1}{4\pi}\int_{\Omega} u \cdot u_{x}\wedge u_{y},
+\]
+by Kronecker's formula. One may thus decompose $\mathcal{E}$ into its
+connected components
+\begin{equation}\label{eq:3.5}
+\mathcal{E} = \bigcup_{k\in\mathbb{Z}} \mathcal{E}_{k},
+\quad\text{where}\quad
+\mathcal{E}_{k} = \{u \in \mathcal{E};\; \deg v = k\}.
+\end{equation}
+It is tempting to minimize $E$ in each class $\mathcal{E}_{k}$. However
+$\inf_{\mathcal{E}_{k}} E$ need not be achieved (except when $k = 0$ since
+$\underline{u} \in \mathcal{E}_{0}$); the reason being that the degree is
+not continuous under weak convergence in $H^{1}$. Thus, if $(u_{n})$ is a
+minimizing sequence in $\mathcal{E}_{k}$ and $u_{n} \rightharpoonup
+u_{\infty}$ weakly in $H^{1}$, the limit $u_{\infty}$ might ``jump'' to
+another class $\mathcal{E}_{\ell}$, $\ell \neq k$, and will not be a
+minimizer of $E$ in $\mathcal{E}_{k}$. This scenario can really occur. For
+example, if $g \equiv C$ is a constant, a result of Lemaire \cite{Le}
+asserts that $u \equiv C$ is the only solution of
+\eqref{eq:3.1}--\eqref{eq:3.3}. As a consequence $\inf_{\mathcal{E}_{k}} E$
+is achieved only when $k = 0$.
+
+Here is a general result in the positive direction.
+
+\begin{theorem}[\protect\cite{BrCo}, \protect\cite{Jo}]\label{thm:3.1}
+Assume $g \not\equiv C$, then $\inf_{\mathcal{E}_{k}} E$ is achieved at
+least in one of the classes $\mathcal{E}_{+1}$ or $\mathcal{E}_{-1}$. As a
+consequence problem \eqref{eq:3.1}--\eqref{eq:3.3} admits at least two
+solutions (including $\underline{u}$).
+\end{theorem}
+
+Little is known concerning the existence of additional solutions, even when
+$g$ has a simple form (see however works by Jie Qing, A.\ Soyeur, Morgan
+Pierre, L.\ Oswald and G.\ Paulik). Consider the boundary condition
+\begin{equation}\label{eq:3.6}
+g(x,y) = \Bigl(Rx,\; Ry,\; \sqrt{1-R^{2}}\Bigr)
+  \quad\text{for } (x,y) \in \partial\Omega,
+\end{equation}
+with $0 < R < 1$. In this case one can write down two explicit solutions of
+\eqref{eq:3.1}--\eqref{eq:3.3}:
+\begin{equation}\label{eq:3.7}
+u(x,y) = \frac{2\lambda}{\lambda^{2}+r^{2}}\,(x,y,\lambda) + (0,0,-1)
+  \quad\text{for } (x,y) \in \Omega,
+\end{equation}
+and
+\begin{equation}\label{eq:3.8}
+\bar{u}(x,y) = \frac{2\mu}{\mu^{2}+r^{2}}\,(x,y,-\mu) + (0,0,1)
+  \quad\text{for } (x,y) \in \Omega,
+\end{equation}
+where $r^{2} = x^{2}+y^{2}$,
+$\lambda = \tfrac{1}{R}+\sqrt{\tfrac{1}{R^{2}}-1}$ and
+$\mu = \tfrac{1}{R}-\sqrt{\tfrac{1}{R^{2}}-1}$.
+
+It is not difficult to check that $u$ is a minimizer of $E$ in $\mathcal{E}$
+and that $\bar{u}$ is a minimizer of $E$ in $\mathcal{E}_{-1}$.
+
+More precisely $u$ is the unique minimizer of $E$ in $\mathcal{E}_{0}$ and
+$\bar{u}$ is the unique minimizer of $E$ in $\mathcal{E}_{-1}$. Moreover
+$\inf_{\mathcal{E}_{k}} E$ is not achieved when $k \neq 0$ and $k \neq -1$.
+This does not exclude the possible existence of other solutions of
+\eqref{eq:3.1}--\eqref{eq:3.3}:
+
+\begin{openproblem}[\protect\cite{BrCo}]\label{op:3.1}
+Assume $g$ is given by \eqref{eq:3.6}. Are there other solutions of
+\eqref{eq:3.1}--\eqref{eq:3.3} besides $u$ and $\bar{u}$?
+\end{openproblem}
+
+Either way, the answer to Open Problem \ref{op:3.1} would be illuminating. A
+negative answer might possibly shed some light on the important question
+whether solutions of specific nonlinear systems inherit the symmetry of the
+data -- assuming the first step in the proof establishes that any solution is
+radially symmetric. A positive answer (more than 2 solutions) might involve
+the development of new techniques for finding non-minimizing critical points
+in variational problems with lack of compactness.
+
+%%---------------------------------------------------------------------------
+\section{Continuous harmonic maps from \texorpdfstring{$B^{3}$}{B\^{}3} to \texorpdfstring{$S^{2}$}{S\^{}2}}
+%%---------------------------------------------------------------------------
+
+Let $\Omega = B^{3}$ be the unit ball in $\mathbb{R}^{3}$. A (weak) harmonic
+map to $S^{2}$ is a map $u \in H^{1}(\Omega;\mathbb{R}^{3})$ satisfying
+\begin{align}
+-\Delta u_{i} &= u_{i}|\nabla u|^{2}, \quad i = 1,2,3,
+  \quad\text{in }\Omega, \label{eq:4.1}\\
+|u(x)| &= 1 \quad\text{in }\Omega. \label{eq:4.2}
+\end{align}
+Given a smooth map $g : \partial\Omega \cong S^{2} \to S^{2}$ we add the
+boundary condition
+\begin{equation}\label{eq:4.3}
+u = g \quad\text{on }\partial\Omega.
+\end{equation}
+Solutions of \eqref{eq:4.1}--\eqref{eq:4.3} correspond to critical points of
+the energy
+\begin{equation}\label{eq:4.4}
+E(u) = \int_{\Omega}|\nabla u|^{2}
+\end{equation}
+on $H^{1}_{g}(\Omega;S^{2})$.
+
+Note that $H^{1}_{g}(\Omega;S^{2})$ is always non-empty since
+$u(x) = g(x/|x|) \in H^{1}_{g}(\Omega;S^{2})$. It is therefore easy to
+produce solutions of \eqref{eq:4.1}--\eqref{eq:4.3} e.g.\ by considering
+minimizers of the problem
+\begin{equation}\label{eq:4.5}
+\min\bigl\{E(u);\; u \in H^{1}_{g}(\Omega;S^{2})\bigr\}.
+\end{equation}
+In contrast with the 2D case (see Section 3) weak harmonic maps need not be
+smooth -- and not even continuous. The optimal regularity result for
+minimizers is known from the works of Schoen--Uhlenbeck \cite{SU} and
+Brezis--Coron--Lieb \cite{BCL}: any minimizer $u$ of \eqref{eq:4.5} is
+smooth in $\Omega$ except at a finite number of points $(\bar{a}_{i})$ in
+$\Omega$ and near each $a_{i}$, $u$ behaves like
+$\pm(x-a_{i})/|x-a_{i}|$ modulo a rotation.
+
+When $\deg g \neq 0$,
+$\{u \in C(\bar{\Omega};S^{2});\; u = g \text{ on }\partial\Omega\} = \varnothing$,
+and thus singularities are unavoidable. Since we will be concerned with the
+existence of continuous harmonic maps satisfying \eqref{eq:4.3} we assume
+throughout this section that
+\begin{equation}\label{eq:4.6}
+\deg g = 0.
+\end{equation}
+Here is a long-standing open problem originally posed by R.\ Schoen in the
+mid-1980's:
+
+\begin{openproblem}[\protect\cite{HaLi}, \protect\cite{Ha}, \protect\cite{Br5}]
+\label{op:4.1}
+Assume that \eqref{eq:4.6} holds. Does there exist a continuous harmonic
+map satisfying \eqref{eq:4.1}--\eqref{eq:4.3}?
+\end{openproblem}
+
+Even in the absence of a topological obstruction (i.e., when \eqref{eq:4.6}
+holds), minimizers in \eqref{eq:4.5} can still have singularities, and
+therefore will not provide a solution to Open Problem \ref{op:4.1}. This is
+a consequence of a remarkable gap phenomenon discovered by Hardt--Lin
+\cite{HaLi} (see also \cite{Br2}): There exist smooth maps
+$g : \partial\Omega \to S^{2}$ satisfying \eqref{eq:4.6} and such that
+\begin{equation}\label{eq:4.7}
+\min\bigl\{E(u);\; u \in H^{1}_{g}(\Omega;S^{2})\bigr\}
+< \inf\bigl\{E(u);\; u \in H^{1}_{g}(\Omega;S^{2}) \cap C(\bar{\Omega})\bigr\}.
+\end{equation}
+In order to solve Open Problem \ref{op:4.1} it is tempting to tackle:
+
+\begin{openproblem}[\protect\cite{HaLi}, \protect\cite{Ha}]\label{op:4.2}
+Is the
+\begin{equation}\label{eq:4.8}
+\inf\bigl\{E(u);\; u \in H^{1}_{g}(\Omega;S^{2}) \cap C(\bar{\Omega})\bigr\}
+\end{equation}
+achieved?
+\end{openproblem}
+
+Clearly, a positive answer to Open Problem \ref{op:4.2} would provide a
+solution to Open Problem \ref{op:4.1}. But in principle it might happen that
+the answer to Open Problem \ref{op:4.2} is negative while the answer to
+Problem \ref{op:4.1} is positive. (Can this scenario occur?)
+
+A natural strategy to solve Open Problem \ref{op:4.2} has been developed in
+Bethuel--Brezis--Coron \cite{BBC} via the concept of \emph{relaxed energy}
+defined as follows.
+
+Fix $u \in H^{1}_{g}(\Omega;S^{2})$. In general there exist no sequence
+$(u_{n})$ in $H^{1}_{g}(\Omega;S^{2}) \cap C(\bar{\Omega})$ such that
+$u_{n} \to u$ strongly in $H^{1}$. (This is e.g.\ a consequence of the gap
+phenomenon \eqref{eq:4.7}.) However there always exists a sequence $(u_{n})$
+in $H^{1}_{g}(\Omega;S^{2}) \cap C(\bar{\Omega})$ such that
+$u_{n} \rightharpoonup u$ weakly in $H^{1}$ (see \cite{Be}). Set
+\begin{equation}\label{eq:4.9}
+\mathcal{R}(u) := \inf\Bigl\{\liminf_{n\to\infty} E(u_{n});\;
+  u_{n} \in H^{1}_{g}(\Omega;S^{2}) \cap C(\bar{\Omega})
+  \text{ and } u_{n} \rightharpoonup u \text{ weakly in } H^{1}\Bigr\},
+\end{equation}
+where the first $\inf$ is taken over all sequences $(u_{n})$ as above.
+($\mathcal{R}$ stands for relaxed.) The functional $\mathcal{R}$ is
+well-defined on $H^{1}_{g}(\Omega;S^{2})$ and it is weakly lower
+semicontinuous. Therefore
+\begin{equation}\label{eq:4.10}
+\min\bigl\{\mathcal{R}(u);\; u \in H^{1}_{g}(\Omega;S^{2})\bigr\}
+\end{equation}
+is achieved.
+
+We claim that if the $\inf$ in \eqref{eq:4.8} is achieved, say by some
+$u \in H^{1}_{g}(\Omega;S^{2}) \cap C(\bar{\Omega})$, then $u$ is also a
+minimizer in \eqref{eq:4.10}.
+
+Indeed, we clearly have
+\begin{align}
+E(v) &\leq \mathcal{R}(v) \quad
+  \forall\, v \in H^{1}_{g}(\Omega;S^{2}), \label{eq:4.11}\\
+\mathcal{R}(v) &\leq E(v) \quad
+  \forall\, v \in H^{1}_{g}(\Omega;S^{2}) \cap C(\bar{\Omega})
+  \label{eq:4.12}
+\end{align}
+(just take $u_{n} \equiv v$ in \eqref{eq:4.9}). Therefore
+\begin{equation}\label{eq:4.13}
+\mathcal{R}(v) = E(v) \quad
+  \forall\, v \in H^{1}_{g}(\Omega;S^{2}) \cap C(\bar{\Omega}).
+\end{equation}
+We also have
+\begin{equation}\label{eq:4.14}
+\inf_{v \in H^{1}_{g}} \mathcal{R}(v)
+= \inf_{v \in H^{1}_{g} \cap C} E(v).
+\end{equation}
+Indeed, it is clear that
+\begin{equation}\label{eq:4.15}
+\inf_{v \in H^{1}_{g}} \mathcal{R}(v)
+\leq \inf_{v \in H^{1}_{g} \cap C} \mathcal{R}(v)
+= \inf_{v \in H^{1}_{g} \cap C} E(v) \quad\text{by \eqref{eq:4.13}}.
+\end{equation}
+On the other hand, given any $w \in H^{1}_{g}(\Omega;S^{2})$, there exists
+(by definition of $\mathcal{R}$) a sequence $(w_{n})$ in
+$H^{1}_{g}(\Omega;S^{2}) \cap C(\bar{\Omega})$ such that
+$w_{n} \rightharpoonup w$ weakly in $H^{1}$ and
+\begin{equation}\label{eq:4.16}
+E(w_{n}) \to \mathcal{R}(w).
+\end{equation}
+Thus
+\begin{equation}\label{eq:4.17}
+\inf_{v \in H^{1}_{g} \cap C} E(v) \leq E(w_{n}) \quad \forall\, n.
+\end{equation}
+Passing to the limit in \eqref{eq:4.17} using \eqref{eq:4.16} gives
+\[
+\inf_{v \in H^{1}_{g} \cap C} E(v) \leq \mathcal{R}(w)
+  \quad \forall\, w \in H^{1}_{g}(\Omega;S^{2}),
+\]
+so that
+\begin{equation}\label{eq:4.18}
+\inf_{v \in H^{1}_{g} \cap C} E(v)
+\leq \inf_{v \in H^{1}_{g}} \mathcal{R}(v).
+\end{equation}
+Combining \eqref{eq:4.15} and \eqref{eq:4.18} yields \eqref{eq:4.14}.
+
+We may now return to the above claim concerning \eqref{eq:4.8}. Assume that
+$\inf_{v \in H^{1}_{g} \cap C} E(v)$ is achieved, say by some
+$u \in H^{1}_{g} \cap C$, then by \eqref{eq:4.13} and \eqref{eq:4.14}
+\[
+\mathcal{R}(u) = E(u)
+= \inf_{v \in H^{1}_{g} \cap C} E(v)
+= \inf_{v \in H^{1}_{g}} \mathcal{R}(v),
+\]
+and hence $u$ is a minimizer for the problem \eqref{eq:4.10}.
+
+Therefore prospective solutions of Open Problem \ref{op:4.2} are to be found
+among the minimizers of \eqref{eq:4.10}. This leads us to:
+
+\begin{openproblem}[\protect\cite{BBC}]\label{op:4.3}
+Are the minimizers of \eqref{eq:4.10} continuous on $\bar{\Omega}$?
+(Is it true for at least one of the minimizers?)
+\end{openproblem}
+
+If the answer to Open Problem \ref{op:4.3} is positive and
+$u \in H^{1}_{g}(\Omega;S^{2}) \cap C(\bar{\Omega})$ is such a minimizer
+then $u$ satisfies, by \eqref{eq:4.13},
+\[
+E(u) = \mathcal{R}(u)
+= \inf_{v \in H^{1}_{g}} \mathcal{R}(v)
+= \inf_{v \in H^{1}_{g} \cap C} E(v),
+\]
+and therefore we have solved Open Problem \ref{op:4.2} since $u$ is a
+minimizer for Open Problem \ref{op:4.2}.
+
+In tackling Open Problem \ref{op:4.3} we have at our disposal explicit
+representation formulas for $\mathcal{R}$. We first need some notations.
+Given $u \in H^{1}(\Omega;S^{2})$, consider the $D$-field (introduced in
+\cite{BCL})
+\[
+D(u) = \Bigl(
+\det\!\Bigl(u,\tfrac{\partial u}{\partial x_{2}},\tfrac{\partial u}{\partial x_{3}}\Bigr),\;
+\det\!\Bigl(\tfrac{\partial u}{\partial x_{1}},u,\tfrac{\partial u}{\partial x_{3}}\Bigr),\;
+\det\!\Bigl(\tfrac{\partial u}{\partial x_{1}},\tfrac{\partial u}{\partial x_{2}},u\Bigr)
+\Bigr),
+\]
+so that $D(u) \in L^{1}(\Omega;\mathbb{R}^{3})$, and one can define the
+distribution
+\begin{equation}\label{eq:4.19}
+Ju := \frac{1}{3}\,\mathrm{div}\, D(u) \in \mathcal{D}'(\Omega;\mathbb{R}).
+\end{equation}
+$J$ stands for Jacobian because $Ju$ coincides with the usual Jacobian when
+$u \in C^{2}(\Omega;\mathbb{R}^{3})$. Since $u$ takes its values in $S^{2}$,
+it follows that $Ju = 0$ in the region where $u$ is smooth. As we are going
+to see below (in \eqref{eq:4.23}), $Ju$ carries important information about
+the location of the topological singularities of $u$.
+
+\begin{theorem}[\protect\cite{BBC}]\label{thm:4.1}
+For every $u \in H^{1}_{g}(\Omega;S^{2})$
+\begin{equation}\label{eq:4.20}
+\mathcal{R}(u) = \int_{\Omega}|\nabla u|^{2} + S(u),
+\end{equation}
+where
+\begin{equation}\label{eq:4.21}
+S(u) := 2\sup\Bigl\{
+  \int_{\Omega} D(u)\cdot\nabla\zeta
+  - \int_{\partial\Omega}(\operatorname{Jac} g)\,\zeta;\;
+  \zeta \in W^{1,\infty}(\Omega;\mathbb{R}),\;
+  \|\nabla\zeta\|_{L^{\infty}} \leq 1
+\Bigr\},
+\end{equation}
+and $\operatorname{Jac} g$ denotes the Jacobian determinant of
+$g : \partial\Omega \cong S^{2} \to S^{2}$.
+\end{theorem}
+
+As a consequence of \eqref{eq:4.20} and \eqref{eq:4.21} we see that
+$\mathcal{R}$ is continuous for the strong topology of $H^{1}$ (it is even
+locally Lipschitz). Thus it is helpful to know the value of $\mathcal{R}$ on
+a dense subset of $H^{1}_{g}(\Omega;S^{2})$ for the strong topology, in
+particular on the class
+\[
+\mathcal{C} = \bigl\{
+  u \in H^{1}_{g}(\Omega;S^{2});\;
+  u \text{ is continuous on } \bar{\Omega} \text{ except on a finite set }
+  (\bar{a}_{i}),\; 1 \leq i \leq k,\text{ in } \Omega
+\bigr\}
+\]
+which is dense in $H^{1}_{g}(\Omega;S^{2})$ (by a classical result of
+Bethuel).
+
+When $u \in \mathcal{C}$ we have (see \cite{BCL}) the important formula
+\begin{equation}\label{eq:4.22}
+Ju = \frac{4\pi}{3}\sum_{i=1}^{k}\deg(u,a_{i})\,\delta_{a_{i}},
+\end{equation}
+where $\deg(u,a_{i})$ is the degree of $u$ restricted to a small ball
+centered at $a_{i}$. Relabelling the points $(a_{i})$ as $P_{i}$ and $N_{i}$,
+$1 \leq i \leq \ell$, including multiplicities, we may write
+\begin{equation}\label{eq:4.23}
+Ju = \frac{4\pi}{3}\sum_{i=1}^{\ell}(\delta_{P_{i}} - \delta_{N_{i}}).
+\end{equation}
+(Here we use the fact that $\sum_{i}\deg(u,a_{i}) = \deg g = 0$.) Inserting
+\eqref{eq:4.23} in \eqref{eq:4.21} yields (after integration by parts)
+\begin{equation}\label{eq:4.24}
+S(u) = 8\pi\sup\!\left\{
+  \sum_{i=1}^{\ell}\bigl[\zeta(P_{i}) - \zeta(N_{i})\bigr];\;
+  \zeta \in W^{1,\infty},\; \|\nabla\zeta\|_{L^{\infty}} \leq 1
+\right\},
+\end{equation}
+which implies (see \cite{BCL}) that
+\begin{equation}\label{eq:4.25}
+S(u) = 8\pi\min_{\sigma}
+  \sum_{i=1}^{\ell}\bigl|P_{i} - N_{\sigma(i)}\bigr|,
+\end{equation}
+where the $\min_{\sigma}$ is taken over all permutations $\sigma$ of the
+integers $\{1,\ldots,\ell\}$. This formula is closely connected to Optimal
+Transport as explained in \cite{Br9}, \cite{BM}.
+
+Combining \eqref{eq:4.20} and \eqref{eq:4.25} we derive a remarkable
+explicit formula for $\mathcal{R}$ when $u \in \mathcal{C}$:
+\begin{equation}\label{eq:4.26}
+\mathcal{R}(u) = \int_{\Omega}|\nabla u|^{2}
+  + 8\pi\min_{\sigma}
+  \sum_{i=1}^{\ell}\bigl|P_{i} - N_{\sigma(i)}\bigr|.
+\end{equation}
+In fact, there is a similar formula, just slightly more complicated for a
+general $u \in H^{1}_{g}(\Omega;S^{2})$. Namely one can show (see \cite{BM})
+that for every $u \in H^{1}_{g}(\Omega;S^{2})$ there exist sequences
+$(P_{i})$ and $(N_{i})$ such that $\sum_{i=1}^{\infty}|P_{i}-N_{i}| < \infty$, and
+\[
+Ju = \frac{4\pi}{3}\sum_{i=1}^{\infty}(\delta_{P_{i}} - \delta_{N_{i}}).
+\]
+Moreover
+\[
+S(u) = 8\pi\inf\!\left\{
+  \sum_{i=1}^{\infty}|\tilde{P}_{i} - \tilde{N}_{i}|;\;
+  \sum(\delta_{\tilde{P}_{i}} - \delta_{\tilde{N}_{i}})
+  = \sum(\delta_{P_{i}} - \delta_{N_{i}})
+\right\}.
+\]
+The relaxed energy consists therefore of the usual energy
+$\int_{\Omega}|\nabla u|^{2}$ plus an additional term involving the
+``interaction of singularities'' -- a quantity which may possibly be of
+physical interest.
+
+Some partial regularity results concerning the minimizers of the relaxed
+energy have been obtained by Giaquinta--Modica--Soucek, Hardt--Lin--Poon and
+others, but the answer to Open Problem \ref{op:4.3} remains elusive. An
+easier question still unresolved is:
+
+\begin{openproblem}\label{op:4.4}
+Let $u$ be a minimizer of \eqref{eq:4.10}. Is it true that $S(u) = 0$, i.e.,
+$Ju = 0$? Or equivalently that there exists a sequence $(u_{n})$ in
+$H^{1}_{g}(\Omega;S^{2}) \cap C(\bar{\Omega})$ such that $u_{n}$ converges
+to $u$ strongly in $H^{1}$?
+\end{openproblem}
+
+%%---------------------------------------------------------------------------
+\section{Degree, VMO, \texorpdfstring{$W^{1/p,p}$}{W\^{}\{1/p,p\}}, and Fourier}
+%%---------------------------------------------------------------------------
+
+Recall that
+\begin{equation}\label{eq:5.1}
+\mathrm{BMO}(S^{1}) := \Bigl\{
+  f \in L^{1}(S^{1};\mathbb{C});\;
+  |f|_{\mathrm{BMO}} := \sup_{I}\frac{1}{|I|^{2}}
+  \int_{I}\!\int_{I}|f(x)-f(y)|\,dx\,dy < \infty
+\Bigr\},
+\end{equation}
+where $\sup_{I}$ is taken over all arcs of circle in $S^{1}$,
+\begin{equation}\label{eq:5.2}
+\mathrm{VMO}(S^{1}) := \Bigl\{
+  f \in \mathrm{BMO}(S^{1});\;
+  \lim_{|I|\to 0}\frac{1}{|I|^{2}}
+  \int_{I}\!\int_{I}|f(x)-f(y)|\,dx\,dy = 0
+\Bigr\}.
+\end{equation}
+Obviously $L^{\infty} \subset \mathrm{BMO}$ and $C \subset \mathrm{VMO}$;
+moreover $\mathrm{VMO}$ is the closure of $C$ in $\mathrm{BMO}$.
+
+For any $1 < p < \infty$
+\begin{equation}\label{eq:5.3}
+W^{1/p,p}(S^{1}) := \Bigl\{
+  f \in L^{1}(S^{1};\mathbb{C});\;
+  |f|_{W^{1/p,p}}^{p} :=
+  \int_{S^{1}}\!\int_{S^{1}}\frac{|f(x)-f(y)|^{p}}{|x-y|^{2}}\,dx\,dy
+  < \infty
+\Bigr\}.
+\end{equation}
+As usual, $H^{1/2} = W^{1/2,2}$. It follows easily from H\"{o}lder that
+\begin{equation}\label{eq:5.4}
+W^{1/p,p}(S^{1}) \subset \mathrm{VMO}(S^{1}) \quad \forall\, p \in (1,\infty).
+\end{equation}
+Clearly the classes $W^{1/p,p}(S^{1};S^{1})$ increase with $p$ on
+$(1,\infty)$; indeed if $p > q$,
+\[
+|f(x)-f(y)|^{p} \leq 2^{p-q}|f(x)-f(y)|^{q}.
+\]
+Brezis--Nirenberg \cite{BrNi2} have established that degree theory persists
+in $\mathrm{VMO}(S^{1};S^{1})$; in particular the new degree coincides with
+the classical degree on $C(S^{1};S^{1})$, and if
+$f_{n}, f \in \mathrm{VMO}$ satisfy $f_{n} \to f$ in $\mathrm{BMO}$, then
+$\deg f_{n} \to \deg f$.
+
+The starting point in this section is the following estimate for the degree.
+
+\begin{theorem}[\protect\cite{BBM2}]\label{thm:5.1}
+For every $1 < p < \infty$ there exists a constant $C_{p}$ (depending only
+on $p$) such that
+\begin{equation}\label{eq:5.5}
+|\deg f| \leq C_{p}|f|_{W^{1/p,p}}^{p}
+  \quad \forall\, f \in W^{1/p,p}(S^{1};S^{1}).
+\end{equation}
+\end{theorem}
+
+Note that estimate \eqref{eq:5.5} ``deteriorates'' as $p \searrow 1$ since
+$|f|_{W^{1/p,p}} \to \infty$ as $p \searrow 1$ unless $f$ is a constant
+(see \cite{Br4} and the beginning of Section 9 below). Therefore it is
+tempting to monitor the behavior of the constant $C_{p}$ as $p \searrow 1$.
+A reasonable conjecture is:
+
+\begin{openproblem}[\protect\cite{Br7}]\label{op:5.1}
+Does there exist a (universal) constant $c$ such that, for every
+$1 < p \leq 2$,
+\begin{equation}\label{eq:5.6}
+|\deg f| \leq c(p-1)
+  \int_{S^{1}}\!\int_{S^{1}}\frac{|f(x)-f(y)|^{p}}{|x-y|^{2}}
+  \quad \forall\, f \in W^{1/p,p}(S^{1};S^{1})?
+\end{equation}
+\end{openproblem}
+
+There is strong evidence in support of \eqref{eq:5.6} as $p \searrow 1$.
+Indeed, we have (as a consequence of \cite[Proposition 1]{BrNg1}), when $f$
+is smooth,
+\begin{equation}\label{eq:5.7}
+\lim_{p\searrow 1}(p-1)\int_{S^{1}}\!\int_{S^{1}}
+  \frac{|f(x)-f(y)|^{p}}{|x-y|^{2}} \sim \int_{S^{1}}|\dot{f}|,
+\end{equation}
+while
+\begin{equation}\label{eq:5.8}
+|\deg f| \leq \frac{1}{2\pi}\int_{S^{1}}|\dot{f}|
+\quad\text{by the Cauchy formula.}
+\end{equation}
+
+A far-reaching extension of \eqref{eq:5.5} is the following striking
+estimate for the degree.
+
+\begin{theorem}\label{thm:5.2}
+There exists a constant $C$ such that for every $f \in C(S^{1};S^{1})$
+\begin{equation}\label{eq:5.9}
+|\deg f| \leq C
+  \int_{S^{1}}\!\int_{S^{1}}
+  \frac{\mathbf{1}_{[|f(x)-f(y)|\geq\sqrt{3}]}\,dx\,dy}{|x-y|^{2}}.
+\end{equation}
+\end{theorem}
+
+A weaker version of \eqref{eq:5.9} where $\sqrt{3}$ is replaced by a small
+constant $\delta_{0} > 0$ was originally announced in \cite{BBM2} and proved
+in \cite[Theorem 4]{BBM3}. Subsequently Bourgain--Brezis--Nguyen \cite{BBNg}
+pushed the estimate up to $\delta_{0} = \sqrt{2}$. Finally Nguyen
+\cite{Ng1} established that \eqref{eq:5.9} holds and that $\sqrt{3}$ is
+optimal (see also \cite[Section 12.5]{BM}); the current proof is quite
+involved and it is natural to raise:
+
+\begin{openproblem}[\protect\cite{BM}]\label{op:5.2}
+Is there a simpler, more geometric proof of Theorem \ref{thm:5.2}? What is
+the best constant $C$ in \eqref{eq:5.9}? Is it achieved?
+\end{openproblem}
+
+Given $f \in C(S^{1};S^{1})$ and $\delta > 0$, set
+\begin{equation}\label{eq:5.10}
+I_{\delta}(f) :=
+  \int_{S^{1}}\!\int_{S^{1}}
+  \frac{\mathbf{1}_{[|f(x)-f(y)|\geq\delta]}\,dx\,dy}{|x-y|^{2}}.
+\end{equation}
+As a consequence of \eqref{eq:5.9} we know that $\forall f$,
+\begin{equation}\label{eq:5.11}
+|\deg f| \leq C\,I_{\delta}(f) \quad \forall\,\delta \leq \sqrt{3}.
+\end{equation}
+Note that this estimate deteriorates as $\delta \searrow 0$ since
+$I_{\delta}(f) \nearrow \infty$ as $\delta \searrow 0$ (unless $f$ is a
+constant). Therefore it is natural to try to improve \eqref{eq:5.11} by
+replacing $C$ with a constant $C_{\delta}$ which tends to $0$ as
+$\delta \searrow 0$. A reasonable conjecture is:
+
+\begin{openproblem}[\protect\cite{Br7}]\label{op:5.3}
+Does there exist a (universal) constant $c$ such that
+\begin{equation}\label{eq:5.12}
+|\deg f| \leq c\,\delta\,I_{\delta}(f)
+  \quad \forall\, f \in C(S^{1};S^{1}),\quad \forall\,\delta \leq \sqrt{3}?
+\end{equation}
+\end{openproblem}
+
+There is strong evidence in support of \eqref{eq:5.12} as $\delta \to 0$.
+Indeed, when $f$ is smooth, we have
+$\lim_{\delta\to 0}\delta\,I_{\delta}(f) \sim \int_{S^{1}}|\dot{f}|$ (see
+\cite[Theorem 3.1]{Br8}, and \cite[Proposition 1]{BrNg2}), while
+$|\deg f| \leq \frac{1}{2\pi}\int_{S^{1}}|\dot{f}|$ by the Cauchy formula.
+
+An $S^{N}$-version of \eqref{eq:5.12} was established by Nguyen \cite{Ng2}
+for any $N \geq 2$, but, surprisingly, the case $N = 1$ remains elusive!
+
+Nonlocal energies have become popular in recent years and it is of interest
+to study the ``least amount of $W^{1/p,p}$-energy'' necessary to produce a
+map $f : S^{1} \to S^{1}$ of prescribed degree $d$ (see
+\cite[Remark 5]{Br7}). More precisely, given $1 < p < \infty$ and
+$d \in \mathbb{Z}$ set
+\begin{equation}\label{eq:5.13}
+m_{p,d} := \inf\bigl\{
+  |f|_{W^{1/p,p}}^{p};\;
+  f \in W^{1/p,p}(S^{1};S^{1}),\; \deg f = d
+\bigr\}.
+\end{equation}
+From Theorem \ref{thm:5.1} above and \cite[Theorem 12.9]{BM} we know that
+for every $1 < p < \infty$, there exist two positive constants $c_{p}$ and
+$\bar{c}_{p}$ such that
+\begin{equation}\label{eq:5.14}
+c_{p}|d| \leq m_{p,d} \leq \bar{c}_{p}|d| \quad \forall\, d \in \mathbb{Z}.
+\end{equation}
+This suggests the following:
+
+\begin{openproblem}[\protect\cite{BM}]\label{op:5.4}
+Let $1 < p < \infty$. Is it true that
+\begin{equation}\label{eq:5.15}
+m_{p,d} = |d|\,m_{p,1} \quad \forall\, d \in \mathbb{Z}?
+\end{equation}
+Is the inf in \eqref{eq:5.13} achieved?
+\end{openproblem}
+
+The answer to both questions is positive for $p = 2$ (see \cite[Theorems 12.9
+and 12.10]{BM}). Assuming that \eqref{eq:5.15} does not hold, is there an
+explicit formula for
+\begin{equation}\label{eq:5.16}
+\lim_{d\to+\infty}\frac{m_{p,d}}{d} = \inf_{d>0}\frac{m_{p,d}}{d}?
+\end{equation}
+
+Recall that the Fourier coefficients of a function $f \in L^{2}(S^{1};\mathbb{C})$
+are given, for every $n \in \mathbb{Z}$, by
+\begin{equation}\label{eq:5.17}
+a_{n} = a_{n}(f) := \frac{1}{2\pi}\int_{0}^{2\pi}f(e^{i\theta})e^{-in\theta}\,d\theta
+= \frac{1}{2\pi}\int_{S^{1}}f(z)\bar{z}^{n}\,d\ell,
+\end{equation}
+so that
+\begin{equation}\label{eq:5.18}
+f(e^{i\theta}) = \sum_{n\in\mathbb{Z}} a_{n} e^{in\theta}
+\quad\text{in } L^{2}(0,2\pi).
+\end{equation}
+An elementary computation (see \cite[Lemma 5]{Br7} or \cite[Lemma 12.5]{BM})
+yields, for every $f \in H^{1/2}(S^{1})$,
+\begin{equation}\label{eq:5.19}
+|f|^{2}_{H^{1/2}(S^{1})}
+= \int_{S^{1}}\!\int_{S^{1}}\frac{|f(x)-f(y)|^{2}}{|x-y|^{2}}\,dx\,dy
+= 4\pi^{2}\sum_{n\in\mathbb{Z}}|n||a_{n}|^{2}.
+\end{equation}
+The following striking formula connecting the degree of a map
+$f \in H^{1/2}(S^{1};S^{1})$ and its Fourier coefficients was brought to
+light in Brezis \cite[Theorem 4]{Br7} (see also \cite[Theorem 12.6]{BM}):
+
+\begin{theorem}\label{thm:5.3}
+For every $f \in H^{1/2}(S^{1};S^{1})$ we have
+\begin{equation}\label{eq:5.20}
+\deg f = \sum_{n\in\mathbb{Z}} n\,|a_{n}(f)|^{2}.
+\end{equation}
+\end{theorem}
+
+Equality \eqref{eq:5.20} implies in particular that if
+$f, g \in H^{1/2}(S^{1};S^{1})$ satisfy $|a_{n}(f)| = |a_{n}(g)|$ for all
+$n \in \mathbb{Z}$, then $\deg f = \deg g$. This formula has become the
+starting point of a challenging direction of research labeled ``Can one hear
+the degree?'' in \cite{Br7}. More precisely:
+\begin{equation}\label{eq:5.21}
+\parbox{0.8\textwidth}{Given two maps $f, g \in \mathrm{VMO}(S^{1};S^{1})$
+such that $|a_{n}(f)| = |a_{n}(g)|$ for all $n \in \mathbb{Z}$, can one
+conclude that $\deg f = \deg g$?}
+\end{equation}
+The answer to question \eqref{eq:5.21} turns out to be negative in general:
+
+\begin{theorem}[\protect\cite{BoKo}]\label{thm:5.4}
+There exist two functions $f, g \in C(S^{1};S^{1})$ such that
+$|a_{n}(f)| = |a_{n}(g)|$ for all $n \in \mathbb{Z}$, and
+$\deg f \neq \deg g$.
+\end{theorem}
+
+The construction of Bourgain--Kozma in \cite{BoKo} is quite elaborate and
+it would be desirable to find a simpler one.
+
+On the other hand the answer is positive in some classes bigger than
+$H^{1/2}(S^{1};S^{1})$:
+
+\begin{theorem}[\protect\cite{Br7}, \cite{BM},
+\cite{Ka}]\label{thm:5.5}
+Assume that $f, g \in W^{1/3,3}(S^{1};S^{1})$ satisfy
+$|a_{n}(f)| = |a_{n}(g)|$ for all $n \in \mathbb{Z}$, then
+$\deg f = \deg g$. In particular the conclusion holds if
+$f, g \in C^{0,\alpha}(S^{1};S^{1})$ with $\alpha > 1/3$.
+\end{theorem}
+
+Note that the assertion in Theorem \ref{thm:5.5} is far from obvious since
+$W^{1/3,3}(S^{1};S^{1})$ is strictly bigger than $H^{1/2}(S^{1};S^{1})$
+and thus the series $\sum_{n\in\mathbb{Z}}|n||a_{n}(f)|^{2}$ can be
+divergent for a general $f \in W^{1/3,3}(S^{1};S^{1})$. Note also that
+there is a wide ``gap'' between the positive result in Theorem \ref{thm:5.5}
+and the counterexample by Bourgain--Kozma in Theorem \ref{thm:5.4}. It is
+not known whether $W^{1/3,3}$ is the sharp borderline:
+
+\begin{openproblem}\label{op:5.5}
+What happens to Theorem \ref{thm:5.5} when
+$f, g \in W^{1/p,p}(S^{1};S^{1})$ with $p > 3$ (resp.\ $f, g \in
+C^{0,\alpha}(S^{1};S^{1})$ with $\alpha \leq 1/3$)? The problem is open
+even under the stronger assumption that $f \in W^{1/p,p}$ with $2 < p \leq 3$
+and $g \in W^{1/q,q}$ with $q > 3$ (resp.\ $f \in C^{0,\alpha}$ with
+$\alpha > 1/3$ and $g \in C^{0,\beta}$ with $\beta \leq 1/3$).
+\end{openproblem}
+
+Theorem \ref{thm:5.5} is an immediate consequence of the following summation
+formula:
+
+\begin{theorem}[\protect\cite{Br7}, \cite{BM},
+\cite{Ka}]\label{thm:5.6}
+For every $f \in W^{1/3,3}(S^{1};S^{1})$ we have
+\begin{equation}\label{eq:5.22}
+\deg f = \lim_{\varepsilon\searrow 0}
+  \sum_{\substack{n\in\mathbb{Z}\\n\neq 0}}
+  n\,|a_{n}(f)|^{2}\,\frac{\sin n\varepsilon}{n\varepsilon}.
+\end{equation}
+In particular \eqref{eq:5.22} holds if $f \in C^{0,\alpha}(S^{1};S^{1})$
+with $\alpha > 1/3$.
+\end{theorem}
+
+It is not known whether different summation formulas might produce
+improvements of Theorem \ref{thm:5.5}, e.g.\ assuming $f$ belongs to a
+larger class $W^{1/p,p}$ with $p > 1/3$, or $C^{0,\alpha}$ with
+$\alpha \leq 1/3$. In fact, it is an open problem whether one can capture
+the degree of any map $f \in \mathrm{VMO}(S^{1};S^{1})$ via a summation
+process involving only $|a_{n}(f)|$, $n \in \mathbb{Z}$. More precisely, by
+a \emph{summation process} we mean a family $(\sigma_{n,\varepsilon})$,
+$n \in \mathbb{Z}$, $0 < \varepsilon < 1$, satisfying:
+\begin{align}
+&\forall\,\varepsilon \in (0,1),\quad
+  \sup_{n\in\mathbb{Z}}|n||\sigma_{n,\varepsilon}| < \infty,
+  \label{eq:5.23}\\
+&\forall\, n \in \mathbb{Z},\quad
+  \lim_{\varepsilon\searrow 0}\sigma_{n,\varepsilon} = 1.
+  \label{eq:5.24}
+\end{align}
+Note that if \eqref{eq:5.23}--\eqref{eq:5.24} hold, then
+$\sum_{n\in\mathbb{Z}}n|a_{n}(f)|^{2}\sigma_{n,\varepsilon}$ is well-defined
+for all $\varepsilon \in (0,1)$ and the question of interest is whether
+\begin{equation}\label{eq:5.25}
+\lim_{\varepsilon\searrow 0}
+  \sum_{n\in\mathbb{Z}}n\,|a_{n}(f)|^{2}\sigma_{n,\varepsilon} = \deg f?
+\end{equation}
+
+\begin{openproblem}\label{op:5.6}
+Given any $p > 3$ (resp.\ $\alpha \leq 1/3$) does there exist a summation
+process $(\sigma_{n,\varepsilon})$, depending only on $p$ (resp.\ $\alpha$)
+such that \eqref{eq:5.25} holds for every $f \in W^{1/p,p}$ (resp.\
+$f \in C^{0,\alpha}$)?
+\end{openproblem}
+
+In the same vein one can raise:
+
+\begin{openproblem}\label{op:5.7}
+Given any $f \in C(S^{1};S^{1})$ (resp.\ $f \in \mathrm{VMO}(S^{1};S^{1})$)
+does there exist a summation process $(\sigma_{n,\varepsilon})$ (depending
+on $f$) such that \eqref{eq:5.25} holds?
+\end{openproblem}
+
+We call attention to the following assertion:
+
+\begin{corollary}\label{cor:5.1}
+Given any summation process $(\sigma_{n,\varepsilon})$ there exists some
+$f \in C(S^{1};S^{1})$ (depending on $\sigma_{n,\varepsilon}$) such that
+$\sum_{n\in\mathbb{Z}}n|a_{n}(f)|^{2}\sigma_{n,\varepsilon}$ does not
+converge to $\deg f$.
+\end{corollary}
+
+Corollary \ref{cor:5.1} is an immediate consequence (by contradiction) of
+Theorem \ref{thm:5.4}. For special summation processes explicit $f$'s
+satisfying the conclusion of Corollary \ref{cor:5.1} have been constructed
+by Korevaar \cite{Ko} and Kahane \cite{Ka}; these are:
+\begin{enumerate}
+\item[(a)]
+$\sigma_{n,\varepsilon} :=
+\begin{cases}
+1 & \text{if } |n| \leq [1/\varepsilon] \text{ (the integer part of }1/\varepsilon),\\
+0 & \text{if } |n| > [1/\varepsilon],
+\end{cases}$
+
+\item[(b)] $\sigma_{n,\varepsilon} := (1-\varepsilon)^{|n|}$,
+
+\item[(c)] $\sigma_{n,\varepsilon} := \dfrac{\sin n\varepsilon}{n\varepsilon}$
+  if $n \neq 0$ and $\sigma_{0,\varepsilon} = 1$.
+\end{enumerate}
+
+A stronger version of Corollary \ref{cor:5.1} is open:
+
+\begin{openproblem}\label{op:5.8}
+Does there exist some $f \in C(S^{1};S^{1})$ (resp.\ $f \in
+\mathrm{VMO}(S^{1};S^{1})$) such that for any summation process
+$(\sigma_{n,\varepsilon})$,
+$\sum_{n\in\mathbb{Z}}n|a_{n}(f)|^{2}\sigma_{n,\varepsilon}$ does not
+converge to $\deg f$?
+\end{openproblem}
+
+Note that a negative answer to Open Problem \ref{op:5.8} amounts to a
+positive answer to Open Problem \ref{op:5.7}.
+
+An interesting direction of research concerns the distance between the
+homotopy classes of $W^{1/p,p}(S^{1};S^{1})$, $1 < p < \infty$, which are
+given by
+\[
+E_{d} = \{f \in W^{1/p,p}(S^{1};S^{1});\; \deg f = d\}, \quad d \in \mathbb{Z}.
+\]
+There are two natural notions of distance:
+\[
+\mathrm{dist}_{W^{1/p,p}}(E_{d_1}, E_{d_2})
+= \inf_{f\in E_{d_1}}\inf_{g\in E_{d_2}}|f-g|_{W^{1/p,p}}
+\]
+and
+\[
+\mathrm{Dist}_{W^{1/p,p}}(E_{d_1}, E_{d_2})
+= \sup_{f\in E_{d_1}}\inf_{g\in E_{d_2}}|f-g|_{W^{1/p,p}}.
+\]
+It turns out (see \cite{BrNi2}, \cite{BMS}) that
+\[
+\mathrm{dist}_{W^{1/p,p}}(E_{d_1}, E_{d_2}) = 0, \quad \forall\, d_1, d_2 \in \mathbb{Z}.
+\]
+On the other hand $\mathrm{Dist}_{W^{1/p,p}}(E_{d_1}, E_{d_2})$ has an
+interesting interpretation: given $f \in E_{d_1}$,
+$\inf_{g\in E_{d_2}}|f-g|_{W^{1/p,p}}$ represents the least amount of
+energy required to pass from the given $f \in E_{d_1}$ to a configuration
+in $E_{d_2}$, and $\mathrm{Dist}_{W^{1/p,p}}(E_{d_1}, E_{d_2})$ is the
+``highest price'' one may have to pay as $f$ runs in $E_{d_1}$. A
+remarkable result of Shafrir asserts that this quantity depends only on
+$|d_1 - d_2|$.
+
+\begin{theorem}[\protect\cite{Sh2}]\label{thm:5.7}
+We have
+\begin{equation}\label{eq:5.26}
+\mathrm{Dist}_{W^{1/p,p}}^{p}(E_{d_1}, E_{d_2})
+= m_{p,|d_1-d_2|},
+\quad \forall\, p \in (1,\infty),\quad \forall\, d_1, d_2 \in \mathbb{Z},
+\end{equation}
+where $m_{p,d}$ is defined in \eqref{eq:5.13}.
+\end{theorem}
+
+In particular (when $p = 2$), \eqref{eq:5.26} becomes
+\begin{equation}\label{eq:5.27}
+\mathrm{Dist}_{H^{1/2}}^{2}(E_{d_1}, E_{d_2}) = 4\pi^{2}|d_1 - d_2|.
+\end{equation}
+A similar conclusion when $S^{1}$ is replaced by $S^{N}$, with $N \geq 2$
+or just $N = 2$, is widely open. Consider e.g.\ $H^{1}(S^{2};S^{2})$ and
+its homotopy classes
+\[
+E_{d} = \{f \in H^{1}(S^{2};S^{2});\; \deg f = d\}, \quad d \in \mathbb{Z}.
+\]
+The quantity of interest is
+\[
+\mathrm{Dist}_{H^{1}}(E_{d_1}, E_{d_2})
+= \sup_{f\in E_{d_1}}\inf_{g\in E_{d_2}}\|\nabla(f-g)\|_{L^{2}}.
+\]
+
+\begin{openproblem}[\protect\cite{BMS}]\label{op:5.9}
+Is it true that
+\begin{equation}\label{eq:5.28}
+\mathrm{Dist}_{H^{1}}^{2}(E_{d_1}, E_{d_2}) = 8\pi|d_1 - d_2|
+\quad \forall\, d_1, d_2 \in \mathbb{Z}?
+\end{equation}
+\end{openproblem}
+
+The inequality $\leq$ is known, (see \cite{BMS} and the references therein)
+but the reverse inequality ($\geq$) has been established only when
+$d_2 > d_1 \geq 0$ (see \cite[Proposition 7.3]{BMS}). Even a much easier
+problem is open:
+
+Is it true that $\mathrm{Dist}_{H^{1}}(E_{d_1}, E_{d_2}) =
+\mathrm{Dist}_{H^{1}}(E_{d_2}, E_{d_1})$ for all $d_1, d_2 \in \mathbb{Z}$?
+
+In a totally different (but somewhat related) direction one may ask whether
+a version of the Brouwer fixed point theorem holds for VMO maps:
+
+\begin{openproblem}\label{op:5.10}
+Let $B$ be the closed unit ball in $\mathbb{R}^{N}$ and let $f$ be a VMO
+map from $B$ into itself. Is it true that for every $\varepsilon > 0$, the
+set
+\[
+\{x \in B;\; |f(x) - x| < \varepsilon\}
+\]
+has positive measure?
+\end{openproblem}
+
+%%---------------------------------------------------------------------------
+\section{Unbounded extremal solutions}
+%%---------------------------------------------------------------------------
+
+Consider the nonlinear elliptic equation
+\begin{equation}\label{eq:6.1}
+\begin{cases}
+-\Delta u = \lambda f(u) & \text{in } \Omega \subset \mathbb{R}^{N}, \\
+u > 0 & \text{in } \Omega, \\
+u = 0 & \text{on } \partial\Omega,
+\end{cases}
+\end{equation}
+where $\Omega$ is a smooth bounded domain in $\mathbb{R}^{N}$, $\lambda > 0$
+is a constant, and $f : [0,+\infty) \to (0,+\infty)$ is a smooth function
+satisfying
+\begin{equation}\label{eq:6.2}
+f(0) > 0,\quad f \text{ is increasing and convex},
+\end{equation}
+and
+\begin{equation}\label{eq:6.3}
+\lim_{t\to\infty}\frac{f(t)}{t} = +\infty.
+\end{equation}
+Some basic general results concerning problem \eqref{eq:6.1} are summarized
+in the following (see \cite{BrVa}, \cite{Br6} and the references therein):
+
+\begin{theorem}\label{thm:6.1}
+There exists a constant $\lambda^{*} \in (0,+\infty)$ such that
+\begin{enumerate}
+\item[\textup{(a)}] For every $\lambda \in (0,\lambda^{*})$ problem
+\eqref{eq:6.1} admits a minimal smooth solution denoted $u(\lambda)$;
+moreover $u(\lambda)$ increases with $\lambda$ (for every $x \in \Omega$).
+
+\item[\textup{(b)}] For $\lambda > \lambda^{*}$ there is no solution of
+\eqref{eq:6.1}.
+
+\item[\textup{(c)}] $u^{*} = \lim_{\lambda\uparrow\lambda^{*}} u(\lambda)$
+is a weak solution of \eqref{eq:6.1} in the sense that
+$u^{*} \in L^{1}(\Omega)$, $f(u^{*})\delta \in L^{1}(\Omega)$, where
+$\delta(x) = \mathrm{dist}(x,\partial\Omega)$ and
+\begin{equation}\label{eq:6.4}
+-\int_{\Omega} u^{*}\Delta\zeta
+= \lambda^{*}\int_{\Omega} f(u^{*})\zeta
+\quad \forall\,\zeta \in C^{2}(\bar{\Omega}),\; \zeta = 0 \text{ on }
+\partial\Omega.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The function $u^{*}$ is called the \emph{extremal solution} of
+\eqref{eq:6.1}. A notable result of Martel asserts that $u^{*}$ is the
+unique weak solution of \eqref{eq:6.4} when $\lambda = \lambda^{*}$.
+
+It was originally established by Nedev \cite{Ne} that
+$u^{*} \in L^{\infty}(\Omega)$ when $N \leq 3$. The question whether the
+same conclusion holds when $4 \leq N \leq 9$ for every $f$ satisfying
+\eqref{eq:6.2}--\eqref{eq:6.3} was a long-standing open problem raised in
+Brezis \cite{Br6}. It was recently solved in a splendid piece of work by
+Cabr\'{e}--Figalli--Ros-Oton--Serra:
+
+\begin{theorem}[\protect\cite{CFRS}]\label{thm:6.2}
+Assume \eqref{eq:6.2}--\eqref{eq:6.3} and
+\begin{equation}\label{eq:6.5}
+N \leq 9,
+\end{equation}
+then $u^{*} \in L^{\infty}(\Omega)$.
+\end{theorem}
+
+Assumption $N \leq 9$ is optimal since a celebrated result by
+Joseph--Lundgren (1973) provides an explicit solution of \eqref{eq:6.4} when
+$N \geq 10$, $\Omega = B_1$ is the unit ball in $\mathbb{R}^{N}$, and
+$f(u) = e^{u}$. Namely $\lambda^{*} = 2(N-2)$ and
+$u^{*}(x) = \log(1/|x|^{2})$, so that $u^{*} \notin L^{\infty}(\Omega)$.
+
+This completes the case $N \leq 9$. On the other hand many interesting
+questions remain open when $N \geq 10$. Here are some of them:
+
+\begin{openproblem}[\protect\cite{BrVa}, \protect\cite{Br6}]\label{op:6.1}
+Assume $\Omega$ is a bounded smooth convex set in $\mathbb{R}^{N}$,
+$N \geq 10$. Let $f(u) = e^{u}$. Is $u^{*}$ unbounded? If the answer is
+negative for some domains $\Omega$, can one find other functions $f$
+satisfying \eqref{eq:6.2}--\eqref{eq:6.3} (possibly depending on $\Omega$)
+such that $u^{*} \notin L^{\infty}(\Omega)$?
+\end{openproblem}
+
+\begin{openproblem}[\protect\cite{BrVa}, \protect\cite{Br6}]\label{op:6.2}
+Assume $u^{*} \notin L^{\infty}(\Omega)$. What can be said about the
+blow-up set of $u^{*}$? Does it consist of a single point when $\Omega$ is
+convex?
+\end{openproblem}
+
+%%---------------------------------------------------------------------------
+\section{Estimates \`{a} la Bourgain--Brezis}
+%%---------------------------------------------------------------------------
+
+The starting point is the following (non-trivial) estimate for the phase of
+$S^{1}$-valued maps. For simplicity we work on $\mathbb{T}^{N}$, $N \geq 2$.
+
+\begin{theorem}[\protect\cite{BoBr}]\label{thm:7.1}
+Let $\varphi : \mathbb{T}^{N} \to \mathbb{R}$ be a smooth function, and set
+$u := e^{i\varphi}$. Then
+\begin{equation}\label{eq:7.1}
+\Bigl\|\varphi - \int\varphi\Bigr\|_{L^{N/(N-1)}}
+\leq C\bigl(|u|_{H^{1/2}} + |u|^{2}_{H^{1/2}}\bigr).
+\end{equation}
+\end{theorem}
+
+A basic ingredient in the proof of \eqref{eq:7.1} is the following:
+
+\begin{theorem}[\protect\cite{BoBr}]\label{thm:7.2}
+Given any $f \in L^{N}(\mathbb{T}^{N})$ such that $\int f = 0$, there
+exists $Y \in W^{1,N} \cap L^{\infty}(\mathbb{T}^{N}, \mathbb{R}^{N})$
+satisfying
+\begin{equation}\label{eq:7.2}
+\mathrm{div}\, Y = f \quad\text{on } \mathbb{T}^{N},
+\end{equation}
+and
+\begin{equation}\label{eq:7.3}
+\|Y\|_{W^{1,N}} + \|Y\|_{L^{\infty}} \leq C_{N}\|f\|_{L^{N}}.
+\end{equation}
+\end{theorem}
+
+It is easy to check that $W^{1,N} \subset H^{1/2}$ and therefore
+$Y \in H^{1/2} \cap L^{\infty}$ with the corresponding estimate
+\begin{equation}\label{eq:7.4}
+\|Y\|_{H^{1/2}} + \|Y\|_{L^{\infty}} \leq C_{N}\|f\|_{L^{N}}.
+\end{equation}
+The assertion of Theorem \ref{thm:7.2} is equivalent via duality to the
+estimate:
+\begin{equation}\label{eq:7.5}
+\Bigl\|\psi - \int\psi\Bigr\|_{L^{N/(N-1)}}
+\leq C_{N}\|\nabla\psi\|_{W^{-1,N/(N-1)} + L^{1}}
+\quad \forall\,\psi,
+\end{equation}
+while the weaker assertion \eqref{eq:7.4} corresponds to the weaker
+estimate
+\begin{equation}\label{eq:7.6}
+\Bigl\|\psi - \int\psi\Bigr\|_{L^{N/(N-1)}}
+\leq C_{N}\|\nabla\psi\|_{H^{-1/2} + L^{1}}.
+\end{equation}
+Theorem \ref{thm:7.1} can be deduced easily from estimate \eqref{eq:7.4}.
+Indeed, we have
+\begin{equation}\label{eq:7.7}
+\nabla\varphi = -iu\,\overline{\nabla u}.
+\end{equation}
+Multiplying \eqref{eq:7.7} by $Y$ and applying \eqref{eq:7.4} yields
+\begin{align*}
+\left|\int\varphi\, f\right|
+&= \left|\int\varphi\,\mathrm{div}\,Y\right|
+= \left|\int\nabla\varphi\cdot Y\right|
+= \left|\int u\,\overline{\nabla u}\cdot Y\right| \\
+&\leq C|u|_{H^{1/2}}\,|uY|_{H^{1/2}}
+\leq C|u|_{H^{1/2}}\bigl(|u|_{H^{1/2}}\|Y\|_{L^{\infty}} + |Y|_{H^{1/2}}\bigr)\\
+&\leq C|u|_{H^{1/2}}\bigl(1 + |u|_{H^{1/2}}\bigr)\|f\|_{L^{N}},
+\end{align*}
+which implies \eqref{eq:7.1}.
+
+It turns out that there is a substantial improvement of Theorem \ref{thm:7.1}:
+
+\begin{theorem}[\protect\cite{BoBr}, \cite{BBM4},
+\cite{BM}]\label{thm:7.3}
+With the same notations as in Theorem \ref{thm:7.1}, we have
+\begin{equation}\label{eq:7.8}
+\Bigl\|\varphi - \int\varphi\Bigr\|_{H^{1/2} + W^{1,1}}
+\leq C_{N}\bigl(|u|_{H^{1/2}} + |u|^{2}_{H^{1/2}}\bigr).
+\end{equation}
+$[\text{Note that } H^{1/2} \subset L^{N/(N-1)} \text{ and }
+W^{1,1} \subset L^{N/(N-1)}]$.
+\end{theorem}
+
+If we try to establish \eqref{eq:7.8} by the same method as above we would
+need to invoke a stronger version of \eqref{eq:7.6}, namely
+\begin{equation}\label{eq:7.9}
+\Bigl\|\psi - \int\psi\Bigr\|_{H^{1/2} + W^{1,1}}
+\leq C\|\nabla\psi\|_{H^{-1/2} + L^{1}}
+\quad \forall\,\psi.
+\end{equation}
+However such an estimate is still undecided:
+
+\begin{openproblem}[\protect\cite{BoBr}]\label{op:7.1}
+Does \eqref{eq:7.9} hold?
+\end{openproblem}
+
+%%---------------------------------------------------------------------------
+\section{Regularity of minimizers for functionals involving the total
+variation}
+%%---------------------------------------------------------------------------
+
+Let $\Omega$ be a smooth bounded domain in $\mathbb{R}^{N}$, $N \geq 2$.
+Assume (for simplicity) that $f$ is a smooth function on $\bar{\Omega}$ and
+consider the functional
+\[
+\Phi(u) := \int_{\Omega}|\nabla u|
++ \frac{1}{2}\int_{\Omega}|u-f|^{2}
+\]
+defined for $u \in BV(\Omega) \cap L^{2}(\Omega)$. This functional has been
+extensively used e.g.\ in Image Processing following the classical work of
+Rudin--Osher--Fatemi.
+
+Standard Functional Analysis yields the existence and uniqueness of a
+minimizer denoted $U \in BV(\Omega) \cap L^{2}(\Omega)$ for the problem
+\begin{equation}\label{eq:8.1}
+\min_{u \in BV \cap L^{2}}\Phi(u).
+\end{equation}
+So far the best regularity result is:
+
+\begin{theorem}[\protect\cite{CCN}, \protect\cite{Por}]\label{thm:8.1}
+The minimizer $U$ satisfies $\nabla U \in L^{\infty}(\Omega)$, but in
+general $\nabla U$ is not continuous.
+\end{theorem}
+
+This still leaves room for improvement:
+
+\begin{openproblem}[\protect\cite{Br10}]\label{op:8.1}
+Does $\nabla U$ belong to $BV(\Omega)$?
+\end{openproblem}
+
+When $N = 1$ the answer to Open Problem \ref{op:8.1} is positive (see
+\cite[Theorem 1]{Br10}). The proof is based on a transformation relating the
+solution of \eqref{eq:8.1} to the derivative of the solution of an obstacle
+problem. One may then apply a result of \cite{BK} (valid in all dimensions
+$N$). Unfortunately this transformation seems to be restricted to $N = 1$.
+
+%%---------------------------------------------------------------------------
+\section{Characterizations of constant functions and beyond}
+%%---------------------------------------------------------------------------
+
+Let $\Omega$ be a smooth bounded connected domain in $\mathbb{R}^{N}$,
+$N \geq 1$. It is known (see \cite{Br4}, \cite[Corollary 6.4]{BM}) that any
+measurable function $u : \Omega \to \mathbb{R}$ satisfying
+\begin{equation}\label{eq:9.1}
+\int_{\Omega}\!\int_{\Omega}
+\frac{|u(x)-u(y)|^{p}}{|x-y|^{p+N}}\,dx\,dy < \infty,
+\end{equation}
+for some $1 \leq p < \infty$, must be a constant (i.e., there exists a
+constant $c$ such that $u(x) = c$ a.e.). As was pointed out in \cite{Br4}
+this fact is an immediate consequence of the BBM formula \cite{BBM1};
+alternative direct elementary proofs are presented in \cite{BM}.
+
+A significant extension of this result goes as follows. Given $\lambda > 0$,
+$p \geq 1$, and a measurable function $u : \Omega \to \mathbb{R}$, set
+\begin{equation}\label{eq:9.2}
+\Phi_{\lambda,p}(u) := \mathrm{meas}\!\left\{
+  (x,y) \in \Omega \times \Omega;\;
+  \frac{|u(x)-u(y)|^{p}}{|x-y|^{p+N}} \geq \lambda
+\right\}.
+\end{equation}
+
+\begin{theorem}\label{thm:9.1}
+Assume that a measurable function $u$ satisfies
+\begin{equation}\label{eq:9.3}
+\lim_{\lambda\to\infty}\lambda\,\Phi_{\lambda,p}(u) = 0
+\quad\text{for some } p \geq 1,
+\end{equation}
+then $u$ must be a constant.
+\end{theorem}
+
+Theorem \ref{thm:9.1} is due to Brezis--Van Schaftingen--Yung \cite{BVY}
+when $p > 1$, (with $\Omega = \mathbb{R}^{N}$ but the proof is unchanged
+when $\Omega$ is a ball), and to Poliakovsky \cite{Pol} (Corollary 1.1 therein) when
+$p = 1$. Actually, Poliakovsky derives the result from a deeper assertion
+(see below); as a consequence the proof of Theorem \ref{thm:9.1} when $p = 1$
+is quite intricate and it would be desirable to find a more direct and
+elementary proof, possibly in the spirit of \cite{BVY}.
+
+Here is a natural question related to Theorem \ref{thm:9.1}:
+
+\begin{openproblem}[\protect\cite{BVY}]\label{op:9.1}
+Assume that $u$ satisfies
+\begin{equation}\label{eq:9.4}
+\liminf_{\lambda\to\infty}\lambda\,\Phi_{\lambda,p}(u) = 0
+\quad\text{for some } p \geq 1.
+\end{equation}
+Can one conclude that $u$ is a constant?
+\end{openproblem}
+
+A far-reaching version of this question is the following:
+
+\begin{openproblem}[\protect\cite{BSVY}]\label{op:9.2}
+Given any $1 < p < \infty$, is there a constant $C = C(p,N,\Omega)$ such
+that, for all measurable functions $u$,
+\begin{equation}\label{eq:9.5}
+\|\nabla u\|^{p}_{L^{p}} \leq C\liminf_{\lambda\to\infty}\lambda\,\Phi_{\lambda,p}(u)?
+\end{equation}
+in the sense that $\|\nabla u\|_{L^{p}} = \infty$ if $u \notin W^{1,p}(\Omega)$.
+
+Similarly for $p = 1$, is there a constant $C = C(N,\Omega)$ such that, for
+all measurable functions $u$,
+\begin{equation}\label{eq:9.6}
+\|\nabla u\|_{\mathcal{M}} \leq C\liminf_{\lambda\to\infty}
+  \lambda\,\Phi_{\lambda,1}(u)?
+\end{equation}
+where $\|\nabla u\|_{\mathcal{M}}$ denotes the total mass of $\nabla u$ if
+$u \in BV(\Omega)$, and $\|\nabla u\|_{\mathcal{M}} = \infty$ if
+$u \notin BV(\Omega)$.
+\end{openproblem}
+
+Poliakovsky \cite{Pol} gave a positive answer to Open Problem \ref{op:9.2}
+under the stronger assumption that $\liminf$ is replaced by $\limsup$ in
+\eqref{eq:9.5} and \eqref{eq:9.6}.
+
+Along the same lines one may even try to go one step further:
+
+\begin{openproblem}[\protect\cite{BSVY}]\label{op:9.3}
+Does the family of functionals $\lambda\Phi_{\lambda,p}$ converge as
+$\lambda \to \infty$, in the sense of $\Gamma$-convergence, to the
+functional $\Psi$ defined, when $p > 1$, by
+\[
+\Psi(u) :=
+\begin{cases}
+c_{p}\|\nabla u\|^{p}_{L^{p}} & \text{if } u \in W^{1,p}(\Omega), \\
++\infty & \text{if } u \notin W^{1,p}(\Omega),
+\end{cases}
+\]
+and when $p = 1$ by
+\[
+\Psi(u) :=
+\begin{cases}
+c_{1}\|\nabla u\|_{\mathcal{M}} & \text{if } u \in BV(\Omega), \\
++\infty & \text{if } u \notin BV(\Omega),
+\end{cases}
+\]
+for some positive constants $c_{p}$ and $c_{1}$?
+\end{openproblem}
+
+The three problems above are already interesting when $N = 1$!
+
+%%---------------------------------------------------------------------------
+\section{A sharp relative isoperimetric inequality for the cube}
+%%---------------------------------------------------------------------------
+
+Let $Q$ be the unit cube in $\mathbb{R}^{N}$, $N \geq 2$. Given a measurable
+set $S \subset Q$, denote by $\mathbf{1}_{S}$ the characteristic function of
+$S$, by $|S| = \|\mathbf{1}_{S}\|_{L^{1}}$ the volume of $S$, and by
+$P(S)$ the \emph{relative perimeter} of $S$, i.e., taking into account only
+the part of the boundary of $S$ inside $Q$; in other words $P(S)$ is the
+total mass of the measure $\nabla\mathbf{1}_{S}$ (possibly infinite if $S$
+is not rectifiable). Consider the function $f_{N}(t)$ defined for
+$0 \leq t \leq 1$ by
+\begin{equation}\label{eq:10.1}
+f_{N}(t) := \inf\bigl\{P(S);\;
+  S \text{ is a measurable subset of } Q \text{ such that } |S| = t\bigr\}.
+\end{equation}
+Clearly $f_{N}(t) = f_{N}(1-t)$ for all $t \in [0,1]$; just replace $S$ by
+$Q \setminus S$ in \eqref{eq:10.1}.
+
+An explicit formula for $f_{N}(t)$ is known when $N = 2$:
+
+\begin{theorem}[\protect\cite{BreBru}]\label{thm:10.1}
+We have
+\begin{equation}\label{eq:10.2}
+f_{2}(t) =
+\begin{cases}
+(\pi t)^{1/2} & \text{if } 0 \leq t \leq \dfrac{1}{\pi}, \\[6pt]
+1 & \text{if } \dfrac{1}{\pi} \leq t \leq \dfrac{1}{2}.
+\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{openproblem}[\protect\cite{BreBru}]\label{op:10.1}
+Is there a formula similar to \eqref{eq:10.2} for $f_{N}(t)$ when $N \geq 3$?
+In particular, is it true that $f_{N}(t) \equiv 1$ near $t = 1/2$?
+\end{openproblem}
+
+%%---------------------------------------------------------------------------
+\begin{thebibliography}{99}
+\sloppy
+%%---------------------------------------------------------------------------
+
+\bibitem{Be}
+F.~Bethuel,
+\emph{A characterization of maps in $H^{1}(B^{3},S^{2})$ which can be
+approximated by smooth maps},
+Ann.\ Inst.\ H.\ Poincar\'{e} Anal.\ Non Lin\'{e}aire \textbf{7} (1990),
+269--286.
+
+\bibitem{BBC}
+F.~Bethuel, H.~Brezis and J.~M.~Coron,
+\emph{Relaxed energies for harmonic maps} in
+Variational Problems (H.~Berestycki, J.~M.~Coron and I.~Ekeland, eds.),
+Birkh\"{a}user, 1990, pp.~37--52.
+
+\bibitem{BBH}
+F.~Bethuel, H.~Brezis and F.~H\'{e}lein,
+\emph{Ginzburg--Landau Vortices},
+Birkh\"{a}user, 1994.
+
+\bibitem{BoBr}
+J.~Bourgain and H.~Brezis,
+\emph{On the equation $\mathrm{div}\, Y = f$ and application to control of
+phases},
+J.\ Amer.\ Math.\ Soc.\ \textbf{16} (2003), 393--426.
+
+\bibitem{BBM1}
+J.~Bourgain, H.~Brezis and P.~Mironescu,
+\emph{Another look at Sobolev spaces}, in Optimal Control and Partial
+Differential Equations (J.~L.~Menaldi, E.~Rofman and A.~Sulem, eds.),
+IOS Press, 2001, pp.~439--455.
+
+\bibitem{BBM2}
+\bysame,
+\emph{Lifting, degree, and distributional Jacobian, revisited},
+Comm.\ Pure Appl.\ Math.\ \textbf{58} (2005), 529--551.
+
+\bibitem{BBM3}
+\bysame,
+\emph{Complements to the paper: Lifting, degree, and distributional
+Jacobian, revisited},
+\url{https://hal.sorbonne-universite.fr/LJLL/hal-00747668} (2004).
+
+\bibitem{BBM4}
+\bysame,
+\emph{$H^{1/2}$ maps into the circle: minimal connections, lifting, and
+the Ginzburg--Landau equation},
+Publications math\'{e}matiques de l'IH\'{E}S \textbf{99} (2004), 1--115.
+
+\bibitem{BBNg}
+J.~Bourgain, H.~Brezis and H.-M.~Nguyen,
+\emph{A new estimate for the topological degree},
+C.\ R.\ Math.\ Acad.\ Sc.\ Paris \textbf{340} (2005), 787--791.
+
+\bibitem{BoKo}
+J.~Bourgain and G.~Kozma,
+\emph{One cannot hear the winding number},
+J.\ Eur.\ Math.\ Soc.\ \textbf{9} (2007), 637--658.
+
+\bibitem{Br1}
+H.~Brezis,
+\emph{Elliptic equations with limiting Sobolev exponents. The impact of
+topology},
+Comm.\ Pure Appl.\ Math.\ \textbf{39} (1986), 17--39.
+
+\bibitem{Br2}
+\bysame,
+\emph{$S^{k}$-valued maps with singularities} in Topics in the Calculus of
+Variations, Montecatini Terme, 1987, Lecture Notes in Math.\
+(M.~Giaquinta, ed.), vol.~1365, Springer, 1989, pp.~1--30.
+
+\bibitem{Br3}
+\bysame,
+\emph{Symmetry in Nonlinear PDE's} in Differential Equations, La Pietra,
+1996, Proc.\ Symp.\ Pure Math.\ (M.~Giaquinta, J.~Shatah and
+S.~R.~S.~Varadhan, eds.), vol.~65, Amer.\ Math.\ Soc., 1999, pp.~1--12.
+
+\bibitem{Br4}
+\bysame,
+\emph{How to recognize constant functions. Connections with Sobolev spaces},
+Uspekhi Mat.\ Nauk \textbf{57} (2002), 59--74 (in Russian); English
+translation: Russian Math.\ Surveys \textbf{57} (2002), 693--708.
+
+\bibitem{Br5}
+\bysame,
+\emph{The interplay between analysis and topology in some nonlinear PDEs},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{40} (2003), 179--201.
+
+\bibitem{Br6}
+\bysame,
+\emph{Is there failure of the Inverse Function Theorem?} in Morse theory,
+Minimax theory and their Applications in Nonlinear Differential Equations
+(H.~Brezis, S.~J.~Li, J.~Q.~Liu and P.~Rabinowitz, eds.); Proc.\ Workshop
+held at the Chinese Acad.\ of Sciences, Beijing, 1999, International Press,
+2003, pp.~23--33.
+
+\bibitem{Br7}
+\bysame,
+\emph{New questions related to the topological degree} in The Unity of
+Mathematics (P.~Etinghof, V.~Retakh and I.~M.~Singer, eds.); Proceedings
+of the Conference in honor of the 90th birthday of I.~M.~Gelfand, held in
+Sept.\ 2003, Birkh\"{a}user, 2006, pp.~137--154.
+
+\bibitem{Br8}
+\bysame,
+\emph{New approximations of the total variation and filters in Imaging},
+Rend.\ Accad.\ Lincei \textbf{26} (2015), 223--240.
+
+\bibitem{Br9}
+\bysame,
+\emph{Remarks on Monge--Kantorovich in the discrete setting},
+C.\ R.\ Math.\ Acad.\ Sc.\ \textbf{356} (2018), 207--213.
+
+\bibitem{Br10}
+\bysame,
+\emph{Remarks on some minimization problems associated with BV norms},
+Discrete Contin.\ Dyn.\ Syst.\ A \textbf{39} (2019), 7013--7029.
+
+\bibitem{BreBru}
+H.~Brezis and A.~Bruckstein,
+\emph{A sharp relative isoperimetric inequality for the square},
+C.\ R.\ Math.\ Acad.\ Sc.\ Paris \textbf{359} (2021), 1191--1199.
+
+\bibitem{BrCo}
+H.~Brezis and J.~M.~Coron,
+\emph{Large Solutions for Harmonic Maps in Two Dimensions},
+Commun.\ Math.\ Phys.\ \textbf{92} (1983), 203--215.
+
+\bibitem{BCL}
+H.~Brezis, J.~M.~Coron and E.~Lieb,
+\emph{Harmonic maps with defects},
+Comm.\ Math.\ Phys.\ \textbf{107} (1986), 649--705.
+
+\bibitem{BK}
+H.~Brezis and D.~Kinderlehrer,
+\emph{The smoothness of solutions to nonlinear variational inequalities},
+Indiana Univ.\ Math.\ J.\ \textbf{23} (1974), 831--844.
+
+\bibitem{BMR}
+H.~Brezis, F.~Merle and T.~Rivi\`{e}re,
+\emph{Quantization effects for $-\Delta u = u(1-|u|^{2})$ in
+$\mathbb{R}^{2}$},
+Arch.\ Rat.\ Mech.\ Anal.\ \textbf{126} (1994), 35--58.
+
+\bibitem{BM}
+H.~Brezis and P.~Mironescu,
+\emph{Sobolev Maps to the Circle: From the Perspective of Analysis,
+Geometry, and Topology},
+Birkh\"{a}user, 2021.
+
+\bibitem{BMS}
+H.~Brezis, P.~Mironescu and I.~Shafrir,
+\emph{Distances between homotopy classes of $W^{s,p}(S^{N};S^{N})$},
+ESAIM:COCV \textbf{22} (2016), 1204--1235.
+
+\bibitem{BrNg1}
+H.~Brezis and H.-M.~Nguyen,
+\emph{Two subtle convex nonlocal approximations of the BV-norm},
+Nonlinear Anal.\ \textbf{137} (2016), 222--245.
+
+\bibitem{BrNg2}
+\bysame,
+\emph{Nonlocal functionals related to the total variation and connections
+with Image Processing},
+Annals of PDE \textbf{4} (2018); no.~1, Paper No.~9, 77.
+
+\bibitem{BrNi1}
+H.~Brezis and L.~Nirenberg,
+\emph{Positive solutions of nonlinear elliptic equations involving critical
+Sobolev exponents},
+Comm.\ Pure Appl.\ Math.\ \textbf{36} (1983), 437--477.
+
+\bibitem{BrNi2}
+\bysame,
+\emph{Degree theory and BMO, Part I: compact manifolds without boundaries},
+Selecta Math.\ \textbf{1} (1995), 197--263.
+
+\bibitem{BSVY}
+H.~Brezis, A.~Seeger, J.~Van Schaftingen and P.-L.~Yung,
+\emph{Families of functionals representing Sobolev norms}, submitted.
+
+\bibitem{BVY}
+H.~Brezis, J.~Van Schaftingen and P.-L.~Yung,
+\emph{Going to Lorentz when fractional Sobolev, Gagliardo and Nirenberg
+estimates fail},
+Calc.\ Var.\ PDE \textbf{60}:129 (2021), 12.
+
+\bibitem{BrVa}
+H.~Brezis and J.~L.~Vazquez,
+\emph{Blow-up solutions of some nonlinear elliptic problems},
+Revista Mat.\ Univ.\ Complutense Madrid \textbf{10} (1997), 443--469.
+
+\bibitem{CFRS}
+X.~Cabr\'{e}, A.~Figalli, X.~Ros-Oton and J.~Serra,
+\emph{Stable solutions to semilinear elliptic equations are smooth up to
+dimension 9},
+Acta Math.\ \textbf{224} (2020), 187--252.
+
+\bibitem{CCN}
+V.~Caselles, A.~Chambolle and M.~Novaga,
+\emph{Regularity for solutions of the total variation denoising problem},
+Rev.\ Mat.\ Iberoamericana \textbf{27} (2011), 233--252.
+
+\bibitem{Co}
+M.~Comte,
+\emph{Solutions of elliptic equations with critical Sobolev exponent in
+dimension three},
+Nonlinear Anal.\ \textbf{17} (1991), 445--455.
+
+\bibitem{Dr}
+O.~Druet,
+\emph{Elliptic equations with critical Sobolev exponents in dimension 3},
+Ann.\ Inst.\ H.\ Poincar\'{e} Anal.\ Non Lin\'{e}aire \textbf{19} (2002),
+125--142.
+
+\bibitem{Es}
+P.~Esposito,
+\emph{Some remarks concerning symmetry-breaking for the Ginzburg--Landau
+equation},
+J.\ Funct.\ Anal.\ \textbf{265} (2013), 2189--2203.
+
+\bibitem{Ha}
+R.~Hardt,
+\emph{Singularities of harmonic maps},
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{34} (1997), 15--34.
+
+\bibitem{HaLi}
+R.~Hardt and F.~H.~Lin,
+\emph{A remark on $H^{1}$ mappings},
+Manuscripta Math.\ \textbf{56} (1986), 1--10.
+
+\bibitem{IN}
+R.~Ignat and L.~Nguyen,
+\emph{Local minimality of $\mathbb{R}^{N}$-valued and $S^{N}$-valued
+Ginzburg--Landau vortex solutions in the unit ball $B^{N}$},
+ArXiv:2111.07669.
+
+\bibitem{INSZ}
+R.~Ignat, L.~Nguyen, V.~Slastikov and A.~Zarnescu,
+\emph{Uniqueness of degree-one Ginzburg--Landau vortex in the unit ball in
+dimensions $N \geq 7$},
+C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{356} (2018), 922--926.
+
+\bibitem{Jo}
+J.~Jost,
+\emph{The Dirichlet problem for harmonic maps from a surface with boundary
+onto a 2-sphere with nonconstant boundary values},
+J.\ Differential Geom.\ \textbf{19} (1984), 393--401.
+
+\bibitem{Ka}
+J.~P.~Kahane,
+\emph{Sur l'\'{e}quation fonctionnelle
+$\int_{T}(\psi(t+s)-\psi(s))^{3}\,ds = \sin t$},
+C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{341} (2005), 141--145.
+
+\bibitem{Ko}
+J.~Korevaar,
+\emph{On a question of Brezis and Nirenberg concerning the degree of circle
+maps},
+Selecta Math.\ (N.S.) \textbf{5} (1999), 107--122.
+
+\bibitem{Ku}
+M.~Kurzke,
+\emph{The correlation coefficient for vortices in the plane},
+J.\ Math.\ Anal.\ Appl.\ \textbf{479} (2019), 333--336.
+
+\bibitem{Le}
+L.~Lemaire,
+\emph{Applications harmoniques de surfaces riemanniennes},
+J.\ Diff.\ Geom.\ \textbf{13} (1978), 51--78.
+
+\bibitem{LL}
+E.~Lieb and M.~Loss,
+\emph{Symmetry of the Ginzburg--Landau minimizer in a disc},
+Math.\ Res.\ Lett.\ \textbf{1} (1994), 701--715.
+
+\bibitem{Mi1}
+P.~Mironescu,
+\emph{On the stability of radial solutions of the Ginzburg--Landau
+equation},
+J.\ Funct.\ Anal.\ \textbf{130} (1995), 334--344.
+
+\bibitem{Mi2}
+\bysame,
+\emph{Les minimiseurs locaux pour l'\'{e}quation de Ginzburg--Landau sont
+\`{a} sym\'{e}trie radiale},
+C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{323} (1996), 593--598.
+
+\bibitem{Ne}
+G.~Nedev,
+\emph{Regularity of the extremal solution of semilinear elliptic equations},
+C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{330} (2000), 997--1002.
+
+\bibitem{Ng1}
+H.-M.~Nguyen,
+\emph{Optimal constant in a new estimate for the degree},
+J.\ Anal.\ Math.\ \textbf{101} (2007), 367--395.
+
+\bibitem{Ng2}
+\bysame,
+\emph{A refined estimate for the topological degree},
+C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{355} (2017), 1046--1049.
+
+\bibitem{OS}
+Yu.~N.~Ovchinnikov and I.~M.~Sigal,
+\emph{Symmetry-breaking solutions of the Ginzburg--Landau equation},
+J.\ Exp.\ Theor.\ Phys.\ \textbf{99} (2004), 1090--1107.
+
+\bibitem{PR}
+F.~Pacard and T.~Rivi\`{e}re,
+\emph{Linear and nonlinear aspects of vortices. The Ginzburg--Landau model},
+Birkh\"{a}user, 2000.
+
+\bibitem{Pol}
+A.~Poliakovsky,
+\emph{Some remarks on a formula for Sobolev norms due to Brezis, Van
+Schaftingen and Yung},
+J.\ Funct.\ Anal.\ (to appear).
+
+\bibitem{Por}
+A.~Porretta,
+\emph{On the regularity of the total variation minimizers},
+Commun.\ Contemp.\ Math.\ \textbf{23} (2021); no.~1, Paper No.~1950082, 17.
+
+\bibitem{SU}
+R.~Schoen and K.~Uhlenbeck,
+\emph{A regularity theory for harmonic maps},
+J.\ Differential Geometry \textbf{17} (1982), 307--335.
+
+\bibitem{Sh1}
+I.~Shafrir,
+\emph{Remarks on solutions of $-\Delta u = (1-|u|^{2})u$ in
+$\mathbb{R}^{2}$},
+C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{318} (1994), 327--331.
+
+\bibitem{Sh2}
+\bysame,
+\emph{On the distance between homotopy classes in $W^{1/p,p}(S^{1},S^{1})$},
+Confluentes Math.\ \textbf{10} (2018), 125--136.
+
+\end{thebibliography}
+
+\bigskip
+\noindent
+Rutgers University, Dept.\ of Math., Hill Center, Busch Campus\\
+110 Frelinghuysen Rd, Piscataway, NJ 08854, USA\\
+\textit{E-mail address}: \texttt{hbrezis@gmail.com}
+
+\end{document}
